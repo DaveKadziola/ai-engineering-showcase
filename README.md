@@ -67,5 +67,5 @@ Diagrams are rendered from the Mermaid sources in each folder's `src/` with
 [mermaid-cli](https://github.com/mermaid-js/mermaid-cli), for example:
 
 ```sh
-npx -p @mermaid-js/mermaid-cli mmdc -c mermaid-config.json -i grocery/src/grocery-turn.mmd -o grocery/grocery-turn.png -s 2 -b white
+npx -p @mermaid-js/mermaid-cli mmdc -c mermaid-config.json -i grocery/src/grocery-turn.mmd -o grocery/assets/grocery-turn.png -s 2 -b white
 ```
