@@ -38,9 +38,9 @@ Every stage records a fingerprint and skips itself when its inputs did not chang
 ## How it is built and shipped
 
 Python, Flask, SQLAlchemy, PostgreSQL with pgvector, Kotlin for Android. The same agent workflow,
-CI gates and release process as my other projects ([How I work with AI agents](01-ai-agent-workflow.md)):
+CI gates and release process as my other projects ([How I work with AI agents](../ai-workflow/README.md)):
 64 tagged releases between October and December 2026, release notes in three languages, and a
-deployment on my [home platform](02-home-platform.md) next to a one-line installer for other users.
+deployment on my [home platform](../homelab/README.md) next to a one-line installer for other users.
 
 ## Why it matters beyond my own use
 

@@ -8,7 +8,7 @@ Since mid-2026 I have also been bringing AI agents into the engineering team.
 This page describes that work in general terms only. It names no employer, client or system, and it
 shows no internal code, data or figures beyond the one below.
 
-![Migration automation and AI-assisted change validation](../diagrams/modernization.png)
+![Migration automation and AI-assisted change validation](modernization.png)
 
 ## Migration automation
 
@@ -33,6 +33,6 @@ shows no internal code, data or figures beyond the one below.
 
 ## The common thread with my own projects
 
-The habits are the same as in [my agent workflow](01-ai-agent-workflow.md) and
-[home platform](02-home-platform.md): a result that can be checked, work that can be resumed without
+The habits are the same as in [my agent workflow](../ai-workflow/README.md) and
+[home platform](../homelab/README.md): a result that can be checked, work that can be resumed without
 loss, and AI that says "I don't know" and leaves the decision to a person.

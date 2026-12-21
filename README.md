@@ -15,15 +15,17 @@ This repository shows **how** that work is done: the workflow, the architecture 
 
 ## What is inside
 
-| | | |
-| --- | --- | --- |
-| 1 | [How I work with AI agents](docs/01-ai-agent-workflow.md) | Rules agents read first, DEV vs production, self-hosted CI, release gates, consents, AI cost control |
-| 2 | [Home platform architecture](docs/02-home-platform.md) and the [interactive map](map/index.html) | Infrastructure as code on two hypervisors, network segmentation, backups with a monthly restore proof |
-| 3 | [Case study: a voice assistant and an MCP server in a real app](docs/03-grocery-case-study.md) | About a third of a cent per assistant turn, measured on every release |
-| 4 | [Distill: long videos and articles into notes with citations](docs/04-distill.md) | A second AI product: knowledge base, fact-checks, MCP server, cost register |
-| 5 | [Enterprise modernization, generalised](docs/05-enterprise-modernization.md) | Migration automation and AI-assisted change validation, without employer details |
+Each project has its own folder with a README, diagrams and screenshots.
 
-[![How a change travels from an AI agent's branch to production](diagrams/agent-workflow.png)](docs/01-ai-agent-workflow.md)
+| Folder | What it shows |
+| --- | --- |
+| [`ai-workflow/`](ai-workflow/README.md) | How I work with AI agents: rules agents read first, DEV vs production, self-hosted CI, release gates, consents, AI cost control |
+| [`homelab/`](homelab/README.md) | Home platform architecture and an [interactive map](homelab/map/index.html): infrastructure as code, network segmentation, backups with a monthly restore proof |
+| [`grocery/`](grocery/README.md) | Case study: a voice assistant and an MCP server in a real app, about a third of a cent per assistant turn, measured on every release |
+| [`distill/`](distill/README.md) | Long videos and articles into notes with citations: knowledge base, fact-checks, MCP server, cost register |
+| [`modernization/`](modernization/README.md) | Enterprise modernization, generalised: migration automation and AI-assisted change validation, without employer details |
+
+[![How a change travels from an AI agent's branch to production](ai-workflow/agent-workflow.png)](ai-workflow/README.md)
 
 ## The habit behind all of it
 
@@ -51,10 +53,19 @@ architecture, the rules the agents work by, the integration and getting it safel
 
 ## Viewing the interactive map
 
-Open [`map/index.html`](map/index.html) in a browser (download the repository, or use GitHub Pages
+Open [`homelab/map/index.html`](homelab/map/index.html) in a browser (download the repository, or use GitHub Pages
 once it is enabled for this repository). It needs no server and loads nothing from the internet.
 
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/dawidkadziola). A live demo of the voice assistant and the
 MCP connector is available on request.
+
+## Diagram sources
+
+Diagrams are rendered from the Mermaid sources in each folder's `src/` with
+[mermaid-cli](https://github.com/mermaid-js/mermaid-cli), for example:
+
+```sh
+npx -p @mermaid-js/mermaid-cli mmdc -c mermaid-config.json -i grocery/src/grocery-turn.mmd -o grocery/grocery-turn.png -s 2 -b white
+```

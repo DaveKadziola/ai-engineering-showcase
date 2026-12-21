@@ -14,7 +14,7 @@ Synthetic speech is kinder than a kitchen or a shop aisle, so accuracy on real s
 
 ## One spoken command, one model call, and the server stays in charge
 
-![One assistant turn](../diagrams/grocery-turn.png)
+![One assistant turn](grocery-turn.png)
 
 The model plans; it never acts. Everything it proposes passes through the same permission-checked
 action layer a human click uses, and the reply is written by the server from what actually ran.

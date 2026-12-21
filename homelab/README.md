@@ -4,10 +4,10 @@ My home runs on a small production platform managed entirely as code. It hosts t
 household uses every day and my own AI products. I treat it as a training ground for the practices
 I bring to enterprise work: environments, releases, access control, backups and recovery.
 
-**[Open the interactive map](../map/index.html)**: click any box to see what it does, why it is built
+**[Open the interactive map](map/index.html)**: click any box to see what it does, why it is built
 that way and what it connects to; the coloured chips show one kind of flow at a time.
 
-[![Map of the home platform](../diagrams/platform-map.png)](../map/index.html)
+[![Map of the home platform](platform-map.png)](map/index.html)
 
 The map is deliberately generic: no addresses, host names, network numbers, versions or secret names.
 
@@ -32,7 +32,7 @@ The map is deliberately generic: no addresses, host names, network numbers, vers
 DEV runs the same code on its own network with no route to production: a nested hypervisor, an apps
 VM, a twin of the public app and a twin of the smart-home hub. AI agents deploy and test there
 freely; production changes only through the release flow described in
-[How I work with AI agents](01-ai-agent-workflow.md).
+[How I work with AI agents](../ai-workflow/README.md).
 
 ## The rule behind every design choice: no deployment may lose data for good
 

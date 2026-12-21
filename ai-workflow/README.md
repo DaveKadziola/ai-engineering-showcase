@@ -5,7 +5,7 @@ confidently wrong, so the question is not "can an agent write this?" but "how do
 what reaches production is right, and that a mistake is cheap?". My answer is the same toolkit a
 large engineering organisation uses, sized for one person.
 
-![How a change travels from an AI agent's branch to production](../diagrams/agent-workflow.png)
+![How a change travels from an AI agent's branch to production](agent-workflow.png)
 
 ## Rules the agents read first
 
