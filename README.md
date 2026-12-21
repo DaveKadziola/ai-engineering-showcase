@@ -20,7 +20,7 @@ Each project has its own folder with a README, diagrams and screenshots.
 
 | Folder | What it shows |
 | --- | --- |
-| [`ai-workflow/`](ai-workflow/README.md) | How I work with AI agents: rules agents read first, DEV vs production, self-hosted CI, release gates, consents, AI cost control |
+| [`ai-workflow/`](ai-workflow/README.md) | How I work with AI agents: a shared knowledge base with rules, roles and skills, a coordinator with parallel threads, independent reviewer agents, DEV vs production, release gates, AI cost control |
 | [`homelab/`](homelab/README.md) | Home platform architecture with an interactive map, the repository structure and all workflows in outline: infrastructure as code, release gates, backups with a monthly restore proof |
 | [`grocery/`](grocery/README.md) | Case study: a voice assistant and an MCP server in a real app, about a third of a cent per assistant turn, measured on every release |
 | [`distill/`](distill/README.md) | Long videos and articles into notes with citations: knowledge base, fact-checks, MCP server, cost register |

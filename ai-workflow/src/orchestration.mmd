@@ -1,0 +1,28 @@
+flowchart TB
+  classDef human fill:#fff4e0,stroke:#c77700,color:#3a2500
+  classDef ai fill:#e3f7f6,stroke:#1f8f89,color:#0d3b39
+  classDef gate fill:#fdeceb,stroke:#c0392b,color:#4a1410
+  classDef ok fill:#eaf6ee,stroke:#2e8b57,color:#123d22
+
+  op(["Operator<br/>goals and decisions"]):::human
+  coord["Coordinator agent<br/>splits the work, starts threads,<br/>keeps one owner per change"]:::ai
+  op <--> coord
+  kb[("Shared knowledge base:<br/>rules, roles, skills, lessons")]
+  kb -.-> coord
+  coord --> t1 & t2 & t3
+
+  subgraph t1 ["Thread: feature A"]
+    direction TB
+    i1["Implementer"]:::ai --> r1["Spec reviewer"]:::gate --> q1["Code-quality reviewer"]:::gate
+  end
+  subgraph t2 ["Thread: feature B"]
+    direction TB
+    i2["Implementer"]:::ai --> r2["Spec reviewer"]:::gate --> q2["Code-quality reviewer"]:::gate
+  end
+  subgraph t3 ["Thread: release or ops"]
+    direction TB
+    i3["Release, prod read,<br/>step list"]:::ai
+  end
+
+  q1 & q2 --> acc["Final acceptance reviewer<br/>checks the branch against<br/>the operator's original words"]:::gate
+  acc --> ci["CI gates"]:::gate --> done["Merge, DEV, release"]:::ok

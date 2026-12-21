@@ -7,23 +7,46 @@ large engineering organisation uses, sized for one person.
 
 ![How a change travels from an AI agent's branch to production](agent-workflow.png)
 
-## Rules the agents read first
+## One knowledge base for every project
 
-All my projects share one knowledge-base repository, mounted into each project as a Git submodule.
-Every agent session reads it before doing anything else. It holds:
+All my projects share one knowledge-base repository, mounted into each project as a Git submodule,
+so every agent session starts from the same rules and facts. It is layered, and every rule has
+exactly one owner:
 
-- **Base rules**: ground truth and precedence, how to size a request, verification before any claim
-  ("show the command and its output, or say you do not know"), editing discipline, Git rules, and a
-  list of things never done without asking.
-- **Roles** an agent can take or delegate to: reviewer, test writer, troubleshooter, refactorer,
-  researcher, documentation writer, retrospective.
-- **Process**: the working agreement between me and agent threads, consents, release and production
-  rules, thread hand-over, model choice, context and cost.
-- **Conventions** for CI, Git and pull requests, Python, translations, AI providers and data classes.
-- **Lessons**: every retrospective turns a failure into a rule, written once and used by every project.
+| Layer | Holds |
+| --- | --- |
+| **Base rules** | How an agent works: verification before any claim ("show the command and its output, or say you do not know"), editing discipline, Git rules, boundaries it never crosses without asking |
+| **Roles** | Reviewer, test writer, troubleshooter, refactorer, researcher, documentation writer, retrospective: each with goal, input, steps, output format and limits |
+| **Process** | The working agreement between me and agent threads: consents, releases, production reads and writes, review, thread hand-over, model choice, cost |
+| **Conventions** | CI, Git and pull requests, Python, translations, AI providers, data classes |
+| **Skills** | Step-by-step procedures with working commands, one task each: release, production step list, production read, adding a secret, documentation refresh, architecture poster, retrospective, memory hygiene and more (12 shared, plus project-only ones) |
+| **Decisions and lessons** | A decision log and the lessons from every retrospective, turned into rules |
+| **Project layer** | Only what is a project's own: stack, environments, commands, its own `knowledge/` |
 
-Each project adds only what is its own (stack, environments, commands) in a short project context file.
-The rules are plain Markdown, so any agent tool can read them.
+Rules live in files with history and review, not in a chat tool's memory; memory holds only
+"what is open now". Everything is plain Markdown, so any agent tool can read it, and size limits
+keep each file small enough to be loaded whole.
+
+## Orchestration: a coordinator, parallel threads, independent checkers
+
+![A coordinator agent, parallel threads and independent reviewers](orchestration.png)
+
+- **A coordinator agent** talks to me, splits the work and starts one thread per task or per
+  independent phase. Only free CI and DEV capacity limits how many run in parallel.
+- **One owner per change.** Before opening a pull request a thread checks that no other thread owns
+  the same change; threads that depend on each other message each other directly.
+- **The author never approves its own work.** A plan is checked by a fresh reviewer agent that gets
+  my original words, not the author's summary, and its approval, not mine, starts the
+  implementation. Each task then goes implementer, spec-compliance reviewer, code-quality reviewer,
+  in a loop until clean.
+- **Review by risk.** Risky tasks (auth, sync, migrations, anything that can lose data) get a review
+  after every task; mechanical ones are reviewed in a batch. A final reviewer checks the whole
+  branch against what I originally asked for; on one project that final pass found 2-7 important
+  issues every time.
+- **Test like a user before production**: end-to-end on DEV, an emulator for mobile, screenshots in
+  the pull request, so the review looks at behaviour, not only at the diff.
+- **Delegation does not delegate responsibility**: the thread that hands work out still checks the
+  evidence that comes back.
 
 ## DEV is where agents are free; production is where people decide
 
