@@ -1,0 +1,18 @@
+name: Lab machines
+purpose: Creates and removes throwaway test machines.
+starts:
+- on request
+one at a time with: itself
+jobs:
+  dev:
+    only when: rehearsal
+    runner: dev
+    environment: dev
+    steps:
+    - create or remove the machine on DEV
+  production:
+    only when: the real lab
+    runner: production
+    environment: production
+    steps:
+    - create or remove the machine in the lab zone

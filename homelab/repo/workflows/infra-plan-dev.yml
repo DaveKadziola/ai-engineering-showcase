@@ -1,0 +1,17 @@
+name: Infrastructure plan, DEV
+purpose: Shows what a pull request would change on DEV. Required for the merge; skipped when no infrastructure changed.
+starts:
+- pull request to integration, release/**
+- on request
+jobs:
+  changes:
+    runner: plan-only
+    steps:
+    - did the pull request touch infrastructure code?
+  plan:
+    after: changes
+    only when: infrastructure changed
+    runner: dev
+    environment: dev-plan
+    steps:
+    - terraform plan with a read-only credential

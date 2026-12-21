@@ -1,0 +1,39 @@
+name: Apps deploy, DEV
+purpose: Deploys what changed with the production playbooks and records the result on the commit. A release needs
+  that status.
+starts:
+- after Infrastructure apply, DEV
+- on request
+one at a time with: itself
+jobs:
+  paths:
+    runner: dev
+    steps:
+    - does this change need a deployment?
+  deploy-dev:
+    after: paths
+    only when: a deployment is needed
+    runner: dev
+    environment: dev
+    steps:
+    - work out the scope
+    - mute the monitoring
+    - take the environment lock
+    - storage and backup jobs
+    - internal apps
+    - Grocery app
+    - smart home
+    - release the lock
+  post-deploy-tests:
+    after: deploy-dev
+    runner: dev
+    environment: dev
+    steps:
+    - run the test suites
+    - upload the report
+  dev-status:
+    after: paths, deploy-dev, post-deploy-tests
+    only when: always
+    runner: dev
+    steps:
+    - write the result as a commit status

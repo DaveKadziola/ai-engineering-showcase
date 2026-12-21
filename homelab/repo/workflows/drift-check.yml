@@ -1,0 +1,13 @@
+name: Drift check
+purpose: Finds changes made outside the repository.
+starts:
+- weekly
+- on request
+one at a time with: itself
+jobs:
+  check:
+    runner: dev or production
+    environment: production
+    steps:
+    - compare DNS names, dashboard and monitors with the repository
+    - report the differences

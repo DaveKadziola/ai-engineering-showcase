@@ -1,0 +1,20 @@
+name: DEV operations
+purpose: Everyday operations on DEV for people and agents. A dry run by default.
+starts:
+- on request
+one at a time with: itself
+jobs:
+  deploy:
+    only when: a deployment was asked for
+    runner: dev
+    steps:
+    - start the DEV deploy
+  op:
+    only when: any other operation
+    runner: dev
+    environment: dev
+    steps:
+    - check the inputs
+    - take the environment lock
+    - run
+    - release the lock

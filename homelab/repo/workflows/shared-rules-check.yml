@@ -1,0 +1,13 @@
+name: Shared rules check
+purpose: Keeps the agent rules small enough to be read in full.
+starts:
+- weekly
+- on request
+one at a time with: itself
+jobs:
+  check:
+    runner: plan-only
+    environment: dev-plan
+    steps:
+    - fetch the shared rules
+    - check file sizes

@@ -1,0 +1,37 @@
+name: Infrastructure apply, production
+purpose: Started by hand after the release merge. A risky plan stops at the gate, and only the gated plan can be
+  applied.
+starts:
+- on request
+one at a time with: every other write to production
+jobs:
+  approve:
+    runner: production
+    environment: production-approval
+    steps:
+    - confirm that the run was started on purpose
+  plan:
+    after: approve
+    runner: production
+    environment: production
+    steps:
+    - terraform plan
+    - 'classify the plan: safe or risky'
+    - record its digest
+  gate:
+    after: plan
+    only when: the plan is risky
+    runner: production
+    environment: production-risk-gate
+    steps:
+    - stop unless the owner allowed this plan
+  apply:
+    after: plan, gate
+    only when: the plan is safe or the gate was passed
+    runner: production
+    environment: production
+    steps:
+    - plan again
+    - refuse when the digest differs
+    - mute the monitoring
+    - terraform apply

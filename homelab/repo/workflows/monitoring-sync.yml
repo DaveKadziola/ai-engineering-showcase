@@ -1,0 +1,12 @@
+name: Monitoring sync
+purpose: Uptime monitors come from a file in the repository.
+starts:
+- on request
+one at a time with: every other write to production, when it writes there
+jobs:
+  sync:
+    runner: dev or production
+    environment: chosen by the input
+    steps:
+    - show the difference
+    - create and update monitors

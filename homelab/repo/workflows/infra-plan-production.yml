@@ -1,0 +1,11 @@
+name: Infrastructure plan, production
+purpose: Read-only plan of both hypervisors on the release pull request.
+starts:
+- pull request to main
+jobs:
+  plan:
+    runner: plan-only
+    environment: production-plan
+    steps:
+    - terraform plan of the storage host
+    - terraform plan of the main hypervisor

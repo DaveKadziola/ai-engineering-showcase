@@ -1,0 +1,12 @@
+name: Alert channels
+purpose: Switches alerts between push and mail.
+starts:
+- on request
+one at a time with: every other write to production, when it writes there
+jobs:
+  switch:
+    runner: dev or production
+    environment: chosen by the input
+    steps:
+    - read the wanted channels
+    - set them on the hosts and in the monitoring

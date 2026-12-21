@@ -1,0 +1,19 @@
+name: Restore proof
+purpose: Once a month proves that the backups can be restored.
+starts:
+- weekly trigger, runs on the first Saturday of the month
+- on request
+one at a time with: every other write to production
+jobs:
+  proof:
+    runner: production
+    environment: production
+    steps:
+    - find the newest dump of every production database
+    - check free space
+    - ask the owner on the phone
+    - take the production lock
+    - restore into throwaway databases
+    - compare table by table with the dump
+    - drop them
+    - release the lock

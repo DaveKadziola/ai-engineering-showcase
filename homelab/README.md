@@ -5,12 +5,21 @@ household uses every day and my own AI products. I treat it as a training ground
 I bring to enterprise work: environments, releases, access control, backups and recovery.
 
 **[Open the interactive map](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)**
-(GitHub Pages; offline: open `map/index.html` from a download): click any box to see what it does,
-why it is built that way and what it connects to; the coloured chips hide or show kinds of flow.
+(GitHub Pages; offline: open `map/index.html` from a download). Pick a flow at the top to see a
+release or a backup light up, click a box to see its arrows, and press **?** to read what it does
+and why it is built that way.
 
-[![Map of the home platform](platform-map.png)](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)
+[![Interactive map of the home platform](assets/map-overview.png)](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)
 
-The map is deliberately generic: no addresses, host names, network numbers, infrastructure versions or secret names.
+The private repository describes a real network, so this folder is a sanitized copy. No addresses,
+network numbers, host names, ports, infrastructure versions, hardware models or secret names.
+
+| Here | What it is |
+| --- | --- |
+| [`map/`](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/) | Interactive map: every box and arrow of the real architecture (more than a hundred of each), with generic names |
+| [`repo/structure.md`](repo/structure.md) | How the private repository is organised, folder by folder |
+| [`repo/workflows/`](repo/workflows/README.md) | All 18 workflows in outline: triggers, order, environments, gates |
+| [`repo/samples/`](repo/samples) | Two small scripts from the pipeline: the plan risk classifier and the rollback check |
 
 ## Building blocks
 
@@ -22,17 +31,38 @@ The map is deliberately generic: no addresses, host names, network numbers, infr
   for DEV and production.
 - **GitHub Actions on self-hosted runners only**: one for DEV, a read-only one for production plans,
   one that applies and deploys production.
-- **A firewall router** with segmented networks (servers, apps, public apps, IoT, guests, DEV),
+- **A firewall router** with segmented networks (servers, apps, the Grocery app, IoT, guests, DEV),
   DNS filtering, a VPN as the only inbound port and intrusion detection, plus a storage-only network
   that is not routed at all.
-- **Single sign-on with a second factor** in front of every internal app.
-- **The one public app** is reached through an outbound tunnel to a CDN, from its own VM on its own
-  network. The home connection publishes no web port.
+- **Single sign-on with a second factor** in front of the internal apps. A few apps whose phone and
+  TV clients cannot use it keep their own login and stay on the home network and the VPN.
+- **No app is open to the internet.** People use everything from home or over the VPN. One outbound
+  tunnel exists for the AI assistant connector of the Grocery app, limited to its MCP and OAuth paths.
+
+## The pipeline
+
+[![From a feature branch to a tested production release](assets/pipeline.png)](repo/workflows/README.md)
+
+- **A pull request merges itself** when validation and the DEV plan are green. DEV is applied,
+  deployed and tested right after.
+- **A release needs proof from DEV**: the release pull request cannot merge without a green DEV
+  deployment of the same commit.
+- **Every production plan is classified.** A delete, a replacement or any change to a virtual
+  machine is risky, and so is every resource type the script does not know. A risky plan stops at a
+  gate, and what is applied must have the same digest as what was judged.
+- **Production writes never overlap.** Deployments, applies, approved step lists and the restore proof share one queue.
+- **A tag means "tested on production"**, not "merged".
+
+![The release flow on the interactive map](assets/map-release.png)
+
+One box up close: the risk gate, its arrows and the plan verdict before it.
+
+![The risk gate on the interactive map](assets/map-box.png)
 
 ## DEV is a real rehearsal
 
 DEV runs the same code on its own network with no route to production: a nested hypervisor, an apps
-VM, a twin of the public app and a twin of the smart-home hub. AI agents deploy and test there
+VM, a twin of the Grocery app and a twin of the smart-home hub. AI agents deploy and test there
 freely; production changes only through the release flow described in
 [How I work with AI agents](../ai-workflow/README.md).
 
@@ -43,10 +73,14 @@ freely; production changes only through the release flow described in
 - **A monthly restore proof**: CI loads the newest dump of every production database into a
   throwaway database, compares it table by table with the dump and drops it. A backup counts only
   after it has been restored.
-- **Rollback to any release tag**, with a check that stops it when infrastructure or an app's data
+- **Rollback to a release tag**, with a check that stops it when infrastructure or an app's data
   format changed since that tag. Databases are never rolled back.
 - **A weekly drift check** compares production with the code, so a manual change made outside the
   repository is found within days.
+
+![The backup flow on the interactive map](assets/map-backup.png)
+
+<img src="assets/map-phone.png" alt="The backup flow on a phone" width="260">
 
 ## Operations
 
@@ -59,9 +93,23 @@ freely; production changes only through the release flow described in
 - **An hourly mirror** of every repository on home hardware, so the code survives the loss of the
   hosting account.
 
+## How this copy is made
+
+`map/` and `repo/` are generated by a script in the private repository, never edited here.
+
+- **Allowed by name.** Every box, arrow, workflow, job and folder needs its own rule with a public
+  text. A new element without a rule stops the export.
+- **Blocked by content.** The finished copy is searched for addresses, network numbers, ports, hosts,
+  domains, secret names, accounts, versions and app names. One hit and nothing is written. Most of
+  that list is read from the repository itself, so a new service is blocked from the day it is added.
+- **Tested in CI.** The script's self-test runs on every pull request of the private repository,
+  so a rule that no longer matches is found before the next export.
+
 ## In numbers
 
 - 140+ releases since October 2026, each tagged by CI only after its post-deploy tests passed on
   production (the platform itself has run since July 2025).
 - 18 GitHub Actions workflows, including separate infrastructure plan and apply for DEV and
   production, drift detection and the monthly restore proof.
+
+Diagram source: [`src/pipeline.mmd`](src/pipeline.mmd). Pictures for posts: [`media/`](media/captions.md).
