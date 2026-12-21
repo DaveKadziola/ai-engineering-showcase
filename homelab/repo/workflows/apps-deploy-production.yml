@@ -1,0 +1,43 @@
+name: Apps deploy, production
+purpose: Deploys what changed since the last tag, tests production and tags what was deployed. With an older tag
+  as input it is the rollback.
+starts:
+- after Infrastructure apply, production
+- on request
+one at a time with: every other write to production
+jobs:
+  approve:
+    only when: started by hand
+    runner: production
+    environment: production-approval
+    steps:
+    - confirm that the run was started on purpose
+  deploy-production:
+    after: approve
+    only when: started by hand or right after a successful apply
+    runner: production
+    environment: production
+    steps:
+    - rollback check
+    - work out the scope
+    - mute the monitoring
+    - take the production lock
+    - storage and backup jobs
+    - internal apps
+    - Grocery app
+    - smart home
+    - release the lock
+  post-deploy-tests:
+    after: deploy-production
+    only when: the deployment succeeded
+    runner: production
+    environment: production
+    steps:
+    - run the test suites on production
+    - upload the report
+  release:
+    after: post-deploy-tests
+    only when: the tests passed and this is not a rollback
+    runner: production
+    steps:
+    - create the tag and the release notes

@@ -1,0 +1,13 @@
+name: Tests, DEV
+purpose: Runs the suites when only the tests changed.
+starts:
+- push to integration
+- on request
+one at a time with: itself
+jobs:
+  tests:
+    runner: dev
+    environment: dev
+    steps:
+    - run the test suites
+    - upload the report

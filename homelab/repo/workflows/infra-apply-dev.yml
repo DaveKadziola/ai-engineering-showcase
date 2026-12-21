@@ -1,0 +1,12 @@
+name: Infrastructure apply, DEV
+purpose: Runs after every merge into the integration branch.
+starts:
+- push to integration
+- on request
+jobs:
+  apply:
+    runner: dev
+    environment: dev
+    steps:
+    - start the nested hypervisor when it is off
+    - terraform apply

@@ -1,0 +1,19 @@
+name: Production steps
+purpose: Runs a reviewed list of writes after one approval of its exact text.
+starts:
+- on request
+one at a time with: every other write to production, when it writes there
+jobs:
+  check:
+    runner: dev or production
+    steps:
+    - 'check the list: every write has a check, a backup and an undo'
+    - print its hash
+  steps:
+    after: check
+    only when: the approved hash was given
+    runner: dev or production
+    environment: chosen by the input
+    steps:
+    - run step by step, stop at the first FAIL
+    - report

@@ -1,0 +1,17 @@
+name: Validate
+purpose: Cheap checks on every pull request. Required for the merge.
+starts:
+- push to integration
+- pull request to integration, main, release/**
+jobs:
+  validate:
+    runner: plan-only
+    environment: dev-plan
+    steps:
+    - format and validate Terraform
+    - lint Ansible
+    - render every Compose file
+    - check that app versions are pinned
+    - documentation check
+    - secret scan
+    - self-tests of the operational scripts

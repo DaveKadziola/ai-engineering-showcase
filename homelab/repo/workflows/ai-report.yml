@@ -1,0 +1,13 @@
+name: AI report
+purpose: A model summarises redacted logs and system state for the owner.
+starts:
+- on request
+jobs:
+  report:
+    runner: production
+    environment: production
+    steps:
+    - collect the state with read-only keys
+    - redact it
+    - ask a zero-retention model
+    - send the summary to the phone

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pictures for posts</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;color:#14202e;background:#ddd}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,#ffffff,#edf2f8);margin-bottom:30px;display:flex;flex-direction:column}
+.wide{width:1200px;height:627px;padding:44px 52px}
+.tall{width:1080px;height:1350px;padding:72px 72px 60px}
+.kick{font-weight:600;font-size:22px;color:#c2570c;margin-bottom:12px}
+h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
+.tall h1{font-size:62px}
+.sub{font-size:23px;line-height:1.42;color:#4a5566;margin-top:14px}
+.tall .sub{font-size:29px;margin-top:20px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:20px;color:#5b666c}
+.tall .foot{font-size:24px}
+.map{border:1px solid #cfd8e3;border-radius:14px;background:#f4f6f9;box-shadow:0 10px 30px #1b24301f;display:block}
+.steps{display:grid;gap:16px;margin-top:34px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #d5dde7;border-radius:14px;padding:var(--p,17px) 24px}
+.step i{font-style:normal;width:52px;height:52px;border-radius:50%;background:#eaf2fb;color:#2563b0;font-weight:700;font-size:25px;display:grid;place-items:center}
+.step b{font-size:29px;font-weight:650}.step span{display:block;font-size:23px;line-height:1.35;color:#4a5566;margin-top:2px}
+.step.gate i{background:#fdeceb;color:#c0392b}.step.human i{background:#fff0d9;color:#a85f00}.step.ok i{background:#e4f4ea;color:#23754a}
+.step.bak i{background:#def1f2;color:#157a83}
+.tree{margin-top:34px;background:#fff;border:1px solid #d5dde7;border-radius:14px;padding:40px 36px;display:grid;gap:36px}
+.tree div{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:baseline}
+.tree code{font:600 30px ui-monospace,"DejaVu Sans Mono",Menlo,monospace;color:#2563b0}
+.tree span{font-size:26px;color:#4a5566}
+</style></head><body>
+
+<section class="card wide" id="map-1200x627" style="flex-direction:row;gap:36px;align-items:center;padding:36px 40px 36px 48px">
+<div style="flex:1"><div class="kick">Home platform as code</div>
+<h1>My whole home platform on one clickable map</h1>
+<div class="sub">Two hypervisors, 18 CI/CD workflows, DEV and production.</div>
+<div class="sub">Generic names, real architecture.</div></div>
+<img class="map" src="tmp-overview.png" style="width:700px;height:460px">
+</section>
+
+<section class="card wide" id="pipeline-1200x627">
+<div class="kick">CI/CD at home, with production rules</div>
+<h1>A release has to prove itself on DEV first</h1>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:52px">
+<div class="pb"><b>Pull request</b><span>lint, secret scan, plan; merges itself when green</span></div>
+<div class="pb"><b>DEV</b><span>apply, deploy, test; the result lands on the commit</span></div>
+<div class="pb g"><b>Release PR</b><span>blocked without the DEV result; I consent</span></div>
+<div class="pb g"><b>Risk gate</b><span>a plan that deletes or replaces anything stops</span></div>
+<div class="pb o"><b>Production</b><span>deploy, test, and only then a version tag</span></div>
+</div>
+<style>.pb{background:#fff;border:1px solid #b9cbe2;border-top:6px solid #2563b0;border-radius:12px;padding:26px 18px;min-height:290px}.pb b{font-size:26px;display:block;margin-bottom:14px}.pb span{font-size:22.5px;line-height:1.38;color:#4a5566}.pb.g{border-top-color:#c2570c}.pb.o{border-top-color:#3c7d40}</style>
+<div class="foot"><span>Terraform, Ansible, Docker Compose, GitHub Actions on self-hosted runners</span></div>
+</section>
+
+<section class="card tall" id="release-1080x1350" style="padding:52px 72px 40px">
+<div class="kick">Release flow</div>
+<h1 style="font-size:56px">From a branch to production in seven steps</h1>
+<img class="map" src="tmp-release.png" style="width:936px;height:330px;margin-top:22px">
+<div class="steps" style="gap:8px;margin-top:20px;--p:8px">
+<div class="step"><i>1</i><div><b>Pull request</b><span>Validation and a read-only plan. Green merges itself.</span></div></div>
+<div class="step"><i>2</i><div><b>DEV deploy and tests</b><span>Same playbooks as production.</span></div></div>
+<div class="step human"><i>3</i><div><b>Release pull request</b><span>Needs the DEV result of the same commit.</span></div></div>
+<div class="step gate"><i>4</i><div><b>Risk gate</b><span>Deletes, replacements and VM changes stop here.</span></div></div>
+<div class="step"><i>5</i><div><b>Apply</b><span>Only the exact plan that was judged.</span></div></div>
+<div class="step"><i>6</i><div><b>Deploy what changed</b><span>One production write at a time.</span></div></div>
+<div class="step ok"><i>7</i><div><b>Test, then tag</b><span>A tag means it ran and passed on production.</span></div></div>
+</div>
+</section>
+
+<section class="card tall" id="backup-1080x1350">
+<div class="kick">Backup flow</div>
+<h1>A backup counts only after it was restored</h1>
+<img class="map" src="tmp-backup.png" style="width:936px;height:400px;object-fit:cover;margin-top:34px">
+<div class="steps">
+<div class="step bak"><i>1</i><div><b>Every night</b><span>All databases, volumes, router and smart-home configuration, machine dumps.</span></div></div>
+<div class="step bak"><i>2</i><div><b>Second host, then offsite</b><span>A storage-only network at home, an encrypted copy in the cloud.</span></div></div>
+<div class="step"><i>3</i><div><b>Every morning</b><span>A freshness check for each backup stream, with an alert.</span></div></div>
+<div class="step ok"><i>4</i><div><b>Every month</b><span>CI restores the newest dumps into throwaway databases and compares them.</span></div></div>
+</div>
+</section>
+
+<section class="card tall" id="no-data-loss-1080x1350">
+<div class="kick">The rule behind every design choice</div>
+<h1>No deployment may lose data for good</h1>
+<div class="sub">Four checks that make the rule hold on my home platform:</div>
+<div class="steps" style="gap:30px;margin-top:44px">
+<div class="step gate" style="padding:28px"><i>1</i><div><b>Before: a risk gate</b><span>A script reads every infrastructure plan. Anything that deletes, replaces or changes a machine stops until I allow it.</span></div></div>
+<div class="step human" style="padding:28px"><i>2</i><div><b>After: a guarded rollback</b><span>Any release tag can come back, unless data or infrastructure changed since. Databases are never rolled back.</span></div></div>
+<div class="step" style="padding:28px"><i>3</i><div><b>Every week: a drift check</b><span>Production is compared with the code, so a manual change is found within days.</span></div></div>
+<div class="step ok" style="padding:28px"><i>4</i><div><b>Every month: a restore proof</b><span>CI restores the newest dump of every production database into a throwaway one, compares table by table and drops it.</span></div></div>
+</div>
+<div class="foot"><span>Run by CI, not by memory</span></div>
+</section>
+
+<section class="card tall" id="repository-1080x1350">
+<div class="kick">Inside the private repository</div>
+<h1>One repository runs the house</h1>
+<div class="sub">People and AI agents read the same rules and go through the same pipeline.</div>
+<div class="tree">
+<div><code>AGENTS.md</code><span>rules every agent reads first</span></div>
+<div><code>terraform/</code><span>machines, networks, firewall</span></div>
+<div><code>ansible/</code><span>one set of playbooks, DEV and production</span></div>
+<div><code>compose/</code><span>the apps as Docker Compose stacks</span></div>
+<div><code>config/</code><span>one source of truth for services and monitors</span></div>
+<div><code>.github/</code><span>18 workflows: plan, gate, deploy, prove</span></div>
+<div><code>tests/</code><span>run after every deployment, on production too</span></div>
+<div><code>utils/</code><span>risk classifier, rollback check, backups</span></div>
+<div><code>knowledge/</code><span>runbooks, decisions, lessons learned</span></div>
+<div><code>docs/</code><span>diagrams generated from code, the backlog</span></div>
+</div>
+<div class="foot"><span>Public copy built by a script that blocks private data</span></div>
+</section>
+</body></html>

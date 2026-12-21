@@ -1,0 +1,21 @@
+name: Production read
+purpose: Lets agents read production state without a login.
+starts:
+- on request
+jobs:
+  read:
+    only when: a known report
+    runner: production
+    environment: production
+    steps:
+    - read with keys limited to fixed commands
+    - print the report
+  adhoc:
+    only when: a single unusual read
+    runner: production
+    environment: production
+    steps:
+    - classify the command
+    - ask the owner on the phone when needed
+    - read
+    - remove the key
