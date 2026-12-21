@@ -1,0 +1,31 @@
+flowchart LR
+  classDef ai fill:#e3f7f6,stroke:#1f8f89,color:#0d3b39
+  classDef gate fill:#fdeceb,stroke:#c0392b,color:#4a1410
+  classDef human fill:#fff4e0,stroke:#c77700,color:#3a2500
+
+  start(["One parameterised start<br/>(about 5 minutes)"]):::human
+  subgraph run ["Automated migration run"]
+    prep["Prepare the<br/>source version"]
+    conv["Convert code<br/>COBOL to Java"]
+    data["Migrate data<br/>DB2 to PostgreSQL"]
+    jobs["Convert batch jobs<br/>JCL to shell"]
+    test["Run tests"]
+    rep["Report"]
+    prep --> conv --> data --> jobs --> test --> rep
+  end
+  ckpt[("Checkpoints:<br/>an interrupted run resumes<br/>without redoing finished work")]
+  start --> prep
+  conv -.-> ckpt
+  data -.-> ckpt
+
+  subgraph val ["AI-assisted change validation"]
+    ask["Does this fix address<br/>the reported issue?"]:::ai
+    verdict{"Evidence"}:::gate
+    yes["yes / no,<br/>with the evidence"]
+    unk["inconclusive:<br/>no guessing"]
+    ask --> verdict
+    verdict -- enough --> yes
+    verdict -- missing --> unk
+  end
+  rep --> ask
+  yes & unk --> human(["Engineer decides"]):::human

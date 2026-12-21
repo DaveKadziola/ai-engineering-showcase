@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home platform: interactive map</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e13;--ink:#e6e9ee;--mute:#8f9aab;--acc:#ffb454;--panel:#12161c;--line:#232a35}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 18px;border-bottom:1px solid var(--line);background:linear-gradient(#121720,#0d1117)}
+h1{font-size:19px;font-weight:600;margin:0}
+h1 small{font-weight:400;color:var(--mute);font-size:13px;margin-left:8px}
+input[type=search]{font:14px inherit;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:#0f1319;color:var(--ink);height:34px;width:220px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:#141922;color:var(--ink);font:12.5px inherit;cursor:pointer}
+.chip[aria-pressed=false]{opacity:.4}
+.chip i{width:9px;height:9px;border-radius:50%}
+button:focus-visible,input:focus-visible,g.node:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:calc(100vh - 60px)}
+.mapw{padding:10px;overflow:auto}
+svg{width:100%;height:auto;display:block;min-width:760px}
+aside{border-left:1px solid var(--line);background:var(--panel);padding:18px 20px;overflow:auto}
+aside h2{font-size:18px;margin:0 0 4px}
+aside .kind{font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+aside h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:18px 0 6px}
+aside p{margin:0 0 8px}
+aside ul{list-style:none;padding:0;margin:0}
+aside li button{all:unset;cursor:pointer;display:block;padding:5px 8px;margin:2px 0;border-radius:7px;width:100%;box-sizing:border-box}
+aside li button:hover,aside li button:focus-visible{background:#1b212b}
+aside li b{font-weight:600}
+aside li span{color:var(--mute)}
+.hint{color:var(--mute);font-size:14px}
+.note{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.colh{fill:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+g.node{cursor:pointer}
+g.node rect{fill:#151a22;stroke-width:1.6}
+g.node text{fill:var(--ink);font-size:13.5px;pointer-events:none}
+g.node.sel rect{fill:#222a36;stroke-width:3}
+.dim{opacity:.16}
+path.edge.dim{opacity:.05}
+.hid{display:none}
+path.edge{fill:none;stroke-width:1.5;opacity:.38}
+path.edge.on{opacity:1;stroke-width:2.4}
+text.elab{font-size:11.5px;fill:#e6e9ee;paint-order:stroke;stroke:#0b0e13;stroke-width:4px;pointer-events:none}
+@media (max-width:900px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Home platform <small>click a box to see what it does and what it connects to</small></h1>
+  <input type="search" id="q" placeholder="Search, e.g. backup" aria-label="Search the map">
+  <div class="chips" id="chips" role="group" aria-label="Show or hide kinds"></div>
+</header>
+<main>
+  <div class="mapw"><svg id="map" viewBox="0 0 1320 740" role="img" aria-label="Map of the home platform"></svg></div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script src="map-data.js"></script>
+<script>
+(function () {
+  const M = window.MAP, NS = "http://www.w3.org/2000/svg";
+  const W = 200, H = 56, X0 = 130, DX = 250, Y0 = 110, DY = 112;
+  const svg = document.getElementById("map"), panel = document.getElementById("panel");
+  const byId = {}, hidden = new Set();
+  let selected = null;
+  M.nodes.forEach(n => { n.x = X0 + n.col * DX; n.y = Y0 + n.row * DY; byId[n.id] = n; });
+  const edges = M.edges.map(([s, t, label, kind], i) => ({ i, s: byId[s], t: byId[t], label, kind }));
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function wrap(text, max) {
+    const words = text.split(" "), lines = [""];
+    words.forEach(w => {
+      const cur = lines[lines.length - 1];
+      if ((cur + " " + w).trim().length > max) lines.push(w); else lines[lines.length - 1] = (cur + " " + w).trim();
+    });
+    return lines;
+  }
+  // Edge geometry. Neighbouring columns: a curve between facing sides. Same column: a bend to the
+  // right. Two or more columns apart: an orthogonal route through the gaps between boxes, so a long
+  // edge never crosses a box.
+  function geom(e) {
+    const a = e.s, b = e.t, off = ((e.i % 5) - 2) * 4;
+    if (a.col === b.col) {
+      const x = a.x + W / 2, y1 = a.y, y2 = b.y, bend = 30 + Math.abs(a.row - b.row) * 8;
+      return { d: `M${x},${y1} C${x + bend},${y1} ${x + bend},${y2} ${x},${y2}`, lx: x + bend * 0.75 + 4, ly: (y1 + y2) / 2, anchor: "start" };
+    }
+    const dir = b.col > a.col ? 1 : -1;
+    const x1 = a.x + dir * W / 2, x2 = b.x - dir * W / 2, y1 = a.y, y2 = b.y;
+    if (Math.abs(b.col - a.col) === 1) {
+      const c = Math.max(40, Math.abs(x2 - x1) * 0.5);
+      return { d: `M${x1},${y1} C${x1 + dir * c},${y1} ${x2 - dir * c},${y2} ${x2},${y2}`, lx: (x1 + x2) / 2, ly: (y1 + y2) / 2 - 6, anchor: "middle" };
+    }
+    const gx1 = a.x + dir * DX / 2 + off, gx2 = b.x - dir * DX / 2 + off;
+    const gy = (b.row >= a.row ? b.y - DY / 2 : b.y + DY / 2) + off;
+    const r = 8, sy = Math.sign(gy - y1) || 1, ty = Math.sign(y2 - gy) || 1;
+    const d = `M${x1},${y1} H${gx1 - dir * r} Q${gx1},${y1} ${gx1},${y1 + sy * r} V${gy - sy * r} Q${gx1},${gy} ${gx1 + dir * r},${gy}` +
+      ` H${gx2 - dir * r} Q${gx2},${gy} ${gx2},${gy + ty * r} V${y2 - ty * r} Q${gx2},${y2} ${gx2 + dir * r},${y2} H${x2}`;
+    return { d, lx: gx1 + (dir > 0 ? 6 : -6), ly: (y1 + gy) / 2 + 4, anchor: dir > 0 ? "start" : "end" };
+  }
+
+  const defs = el("defs", {}, svg);
+  Object.entries(M.kinds).forEach(([k, v]) => {
+    const m = el("marker", { id: "ar-" + k, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: v.color }, m);
+  });
+  M.columns.forEach((c, i) => { const t = el("text", { x: X0 + i * DX, y: 40, "text-anchor": "middle", class: "colh" }, svg); t.textContent = c; });
+  const gE = el("g", {}, svg), gN = el("g", {}, svg), gL = el("g", {}, svg);
+
+  edges.forEach(e => {
+    const g = geom(e);
+    e.path = el("path", { d: g.d, class: "edge", stroke: M.kinds[e.kind].color, "marker-end": "url(#ar-" + e.kind + ")" }, gE);
+    el("title", {}, e.path).textContent = `${e.s.title} → ${e.t.title}: ${e.label}`;
+    e.lab = el("text", { x: g.lx, y: g.ly, "text-anchor": g.anchor, class: "elab hid" }, gL);
+    e.lab.textContent = e.label;
+  });
+  M.nodes.forEach(n => {
+    const g = el("g", { class: "node", tabindex: 0, role: "button", "aria-label": n.title }, gN);
+    el("rect", { x: n.x - W / 2, y: n.y - H / 2, width: W, height: H, rx: 11, stroke: M.kinds[n.kind].color }, g);
+    const lines = wrap(n.title, 24), t = el("text", { x: n.x, "text-anchor": "middle" }, g);
+    lines.forEach((l, i) => { const s = el("tspan", { x: n.x, y: n.y + 5 + (i - (lines.length - 1) / 2) * 17 }, t); s.textContent = l; });
+    g.addEventListener("click", ev => { ev.stopPropagation(); select(n.id); });
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(n.id); } });
+    n.g = g;
+  });
+  svg.addEventListener("click", () => select(null));
+
+  const chips = document.getElementById("chips");
+  Object.entries(M.kinds).forEach(([k, v]) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.setAttribute("aria-pressed", "true");
+    b.innerHTML = `<i style="background:${v.color}"></i>${v.label}`;
+    b.onclick = () => { hidden.has(k) ? hidden.delete(k) : hidden.add(k); b.setAttribute("aria-pressed", !hidden.has(k)); render(); };
+    chips.appendChild(b);
+  });
+  const q = document.getElementById("q");
+  q.addEventListener("input", render);
+
+  function visible(n) { return !hidden.has(n.kind); }
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    const match = n => !term || (n.title + " " + n.what + " " + n.why).toLowerCase().includes(term);
+    const near = new Set();
+    if (selected) { near.add(selected); edges.forEach(e => { if (e.s.id === selected) near.add(e.t.id); if (e.t.id === selected) near.add(e.s.id); }); }
+    M.nodes.forEach(n => {
+      n.g.classList.toggle("hid", !visible(n));
+      n.g.classList.toggle("sel", n.id === selected);
+      n.g.classList.toggle("dim", (selected && !near.has(n.id)) || !match(n));
+    });
+    edges.forEach(e => {
+      const show = visible(e.s) && visible(e.t) && !hidden.has(e.kind);
+      const on = selected && (e.s.id === selected || e.t.id === selected);
+      e.path.classList.toggle("hid", !show);
+      e.path.classList.toggle("on", !!on);
+      e.path.classList.toggle("dim", !!(selected && !on) || !!(term && !(match(e.s) && match(e.t))));
+      e.lab.classList.toggle("hid", !(show && on));
+    });
+  }
+  function link(id, label) { return `<li><button data-id="${id}"><b>${byId[id].title}</b><br><span>${label}</span></button></li>`; }
+  function select(id) {
+    selected = id;
+    if (id) history.replaceState(null, "", "#" + id); else history.replaceState(null, "", location.pathname);
+    if (!id) {
+      panel.innerHTML = `<h2>How to read this map</h2>
+        <p class="hint">Each box is one part of the platform I run at home: the path of a change from an AI agent's branch to production, the network and access controls, and the backups that are proved by restoring them.</p>
+        <p class="hint">Click a box to see what it does, why it is built that way, and what it connects to. Use the coloured chips to show one kind of flow at a time.</p>
+        <p class="note">Deliberately generic: no addresses, host names, network numbers, versions or secret names. The working repositories are private.</p>`;
+    } else {
+      const n = byId[id], k = M.kinds[n.kind];
+      const out = edges.filter(e => e.s.id === id).map(e => link(e.t.id, e.label)).join("");
+      const inn = edges.filter(e => e.t.id === id).map(e => link(e.s.id, e.label)).join("");
+      panel.innerHTML = `<div class="kind" style="color:${k.color}">${k.label}</div><h2>${n.title}</h2>
+        <h3>What it does</h3><p>${n.what}</p><h3>Why</h3><p>${n.why}</p>
+        ${out ? `<h3>Goes to</h3><ul>${out}</ul>` : ""}${inn ? `<h3>Comes from</h3><ul>${inn}</ul>` : ""}`;
+      panel.querySelectorAll("button[data-id]").forEach(b => b.onclick = () => select(b.dataset.id));
+    }
+    render();
+  }
+  const start = location.hash.slice(1);
+  select(byId[start] ? start : null);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+flowchart LR
+  classDef ai fill:#e3f7f6,stroke:#1f8f89,color:#0d3b39
+  classDef gate fill:#fdeceb,stroke:#c0392b,color:#4a1410
+  classDef ok fill:#eaf6ee,stroke:#2e8b57,color:#123d22
+
+  voice(["Hold and speak<br/>audio up to 60 s"])
+  snap["Board snapshot<br/>ids replaced by short refs<br/>valid for one turn"]
+  model["One model call<br/>audio in, plan out<br/>(tool calls by ref)"]:::ai
+  check["Server checks<br/>unknown refs and tools refused;<br/>deletes wait for a confirmation"]:::gate
+  core["Shared action core<br/>runs as the user, logs for undo"]
+  reply["Reply written by the server<br/>from what actually ran"]:::ok
+  mcp(["Claude and other<br/>MCP clients"])
+
+  voice --> snap --> model --> check --> core --> reply
+  mcp -- "same 24 tools, OAuth" --> core

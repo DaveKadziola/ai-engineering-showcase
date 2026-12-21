@@ -1,0 +1,33 @@
+flowchart TB
+  classDef human fill:#fff4e0,stroke:#c77700,color:#3a2500
+  classDef ai fill:#e3f7f6,stroke:#1f8f89,color:#0d3b39
+  classDef gate fill:#fdeceb,stroke:#c0392b,color:#4a1410
+  classDef ok fill:#eaf6ee,stroke:#2e8b57,color:#123d22
+
+  op(["Operator<br/>goal and acceptance criteria"]):::human
+  subgraph agentbox ["AI agent thread, one per task"]
+    direction LR
+    rules["Reads the shared rules first<br/>verify before claiming, boundaries,<br/>roles, consents, cost limits"]:::ai
+    plan["Plans, writes code and tests<br/>on its own branch"]:::ai
+    devtest["Deploys and tests on DEV<br/>without asking"]:::ai
+    rules --> plan --> devtest
+  end
+  subgraph integ ["Integration"]
+    direction LR
+    checks["Required checks on the PR<br/>lint, tests, infrastructure plan<br/>fail: the agent fixes it"]:::gate
+    merge["Auto-merge when green<br/>DEV apply, deploy, post-deploy tests"]
+    checks --> merge
+  end
+  subgraph release ["Release"]
+    direction LR
+    risk["Release PR: prod plan read-only,<br/>classified by a risk script;<br/>a risky plan stops at a gate"]:::gate
+    consent(["Operator consent<br/>standing consent when the plan<br/>shows no infrastructure change"]):::human
+    deploy["Prod apply and deploy<br/>one write at a time"]
+    tests["Post-deploy tests on prod"]:::gate
+    tag["Tag and release notes"]:::ok
+    risk --> consent --> deploy --> tests --> tag
+  end
+  op --> agentbox
+  agentbox -- "pull request" --> integ
+  integ -- "release PR" --> release
+  release -. "tests fail" .-> back["Rollback to any tag<br/>databases never rolled back"]
