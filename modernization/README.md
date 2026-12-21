@@ -1,6 +1,6 @@
 # 5. Enterprise modernization, generalised
 
-For more than five years I have worked on large mainframe business systems in the automotive
+For 5+ years I have worked on large mainframe business systems in the automotive
 industry: COBOL, DB2, JCL and z/OS, then Java and DevOps. Since 2025 I have worked on modernization:
 moving COBOL applications to Java, DB2 data to PostgreSQL and batch jobs to scripts. The migrated applications run in AWS or Azure, depending on the client.
 Since mid-2026 I have also been bringing AI agents into the engineering team.

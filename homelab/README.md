@@ -4,12 +4,13 @@ My home runs on a small production platform managed entirely as code. It hosts t
 household uses every day and my own AI products. I treat it as a training ground for the practices
 I bring to enterprise work: environments, releases, access control, backups and recovery.
 
-**[Open the interactive map](map/index.html)**: click any box to see what it does, why it is built
-that way and what it connects to; the coloured chips show one kind of flow at a time.
+**[Open the interactive map](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)**
+(GitHub Pages; offline: open `map/index.html` from a download): click any box to see what it does,
+why it is built that way and what it connects to; the coloured chips hide or show kinds of flow.
 
-[![Map of the home platform](platform-map.png)](map/index.html)
+[![Map of the home platform](platform-map.png)](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)
 
-The map is deliberately generic: no addresses, host names, network numbers, versions or secret names.
+The map is deliberately generic: no addresses, host names, network numbers, infrastructure versions or secret names.
 
 ## Building blocks
 
@@ -21,8 +22,9 @@ The map is deliberately generic: no addresses, host names, network numbers, vers
   for DEV and production.
 - **GitHub Actions on self-hosted runners only**: one for DEV, a read-only one for production plans,
   one that applies and deploys production.
-- **A firewall router** with segmented networks (servers, apps, public apps, storage, IoT, guests,
-  DEV), DNS filtering, a VPN as the only inbound port and passive intrusion detection.
+- **A firewall router** with segmented networks (servers, apps, public apps, IoT, guests, DEV),
+  DNS filtering, a VPN as the only inbound port and intrusion detection, plus a storage-only network
+  that is not routed at all.
 - **Single sign-on with a second factor** in front of every internal app.
 - **The one public app** is reached through an outbound tunnel to a CDN, from its own VM on its own
   network. The home connection publishes no web port.
@@ -59,6 +61,7 @@ freely; production changes only through the release flow described in
 
 ## In numbers
 
-- 143 tagged releases since July 2025, each tagged after its post-deploy tests passed on production.
+- 140+ releases since October 2026, each tagged by CI only after its post-deploy tests passed on
+  production (the platform itself has run since July 2025).
 - 18 GitHub Actions workflows, including separate infrastructure plan and apply for DEV and
   production, drift detection and the monthly restore proof.

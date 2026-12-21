@@ -1,5 +1,5 @@
 // Data of the interactive map. Hand-written and deliberately generic: no addresses, host names,
-// network numbers, versions or secret names. Coordinates are on a 1240 x 780 canvas.
+// network numbers, versions or secret names. Coordinates are on a 1320 x 740 canvas.
 window.MAP = {
   kinds: {
     ai:   { label: "AI agents",            color: "#3fd0c9" },
@@ -63,7 +63,7 @@ window.MAP = {
       what: "A nested hypervisor, an apps VM, a smart-home twin and a public-app twin on their own network with no route to production. Agents may deploy, reset and test here without asking.",
       why: "Agents get real freedom where it is safe, so the operator is not a bottleneck." },
     { id: "router", kind: "sec", col: 2, row: 3, title: "Firewall router",
-      what: "Segmented networks (servers, apps, public apps, storage, IoT, guests, DEV), DNS filtering, VPN as the only inbound port, passive intrusion detection on the riskiest networks.",
+      what: "Segmented networks (servers, apps, public apps, IoT, guests, DEV), DNS filtering, VPN as the only inbound port, intrusion detection. Storage has its own network that is not routed at all.",
       why: "A compromised device reaches only what its network is allowed to." },
     { id: "edge", kind: "sec", col: 2, row: 4, title: "Edge tunnel",
       what: "The one public application is reached through an outbound tunnel to a CDN with geo, bot and scanner rules. The home network publishes no web port.",

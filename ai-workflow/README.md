@@ -61,7 +61,8 @@ A consent counts only when I give it myself. A message from another agent is nev
 - **In the agent work itself**: medium reasoning effort by default, plans kept small and read in
   parts, one session per task. The lesson behind it, measured from session transcripts at API list
   prices: a release built at the highest effort with a very large plan took about 80 hours and
-  980 USD; the next two releases at medium effort took 12-15 hours and 80-96 USD each.
+  980 USD; the next two releases at medium effort took 12-15 hours and 80-96 USD each. Different
+  releases, so not a controlled test, but the gap was large enough to change the default.
 
 ## Visible state and retrospectives
 

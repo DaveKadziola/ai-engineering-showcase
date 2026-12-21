@@ -11,7 +11,7 @@ This repository shows **how** that work is done: the workflow, the architecture 
 > **Why the code is not here.** The working repositories are private on purpose. They describe a
 > real network, real hosts and a real deployment path, and publishing them would hand out a map for
 > an attack. This repository is written for presentation: everything in it is generic, with no
-> addresses, host names, network numbers, versions, secret names or employer data.
+> addresses, host names, network numbers, infrastructure versions, secret names or employer data.
 
 ## What is inside
 
@@ -20,7 +20,7 @@ Each project has its own folder with a README, diagrams and screenshots.
 | Folder | What it shows |
 | --- | --- |
 | [`ai-workflow/`](ai-workflow/README.md) | How I work with AI agents: rules agents read first, DEV vs production, self-hosted CI, release gates, consents, AI cost control |
-| [`homelab/`](homelab/README.md) | Home platform architecture and an [interactive map](homelab/map/index.html): infrastructure as code, network segmentation, backups with a monthly restore proof |
+| [`homelab/`](homelab/README.md) | Home platform architecture and an interactive map: infrastructure as code, network segmentation, backups with a monthly restore proof |
 | [`grocery/`](grocery/README.md) | Case study: a voice assistant and an MCP server in a real app, about a third of a cent per assistant turn, measured on every release |
 | [`distill/`](distill/README.md) | Long videos and articles into notes with citations: knowledge base, fact-checks, MCP server, cost register |
 | [`modernization/`](modernization/README.md) | Enterprise modernization, generalised: migration automation and AI-assisted change validation, without employer details |
@@ -40,10 +40,11 @@ The same pattern shows up at work and in my own projects:
 
 ## Some numbers (from the private repositories)
 
-- Home platform: **143 tagged releases** since July 2025, each tagged only after its post-deploy tests
-  passed on production; 18 GitHub Actions workflows on self-hosted runners.
-- Grocery: **$0.00355 per assistant turn** and **18/18** test commands right at the release gate
-  (synthetic speech), 24 tools shared by the in-app assistant and the MCP server.
+- Home platform: **140+ releases** since October 2026, each tagged by CI only after its post-deploy
+  tests passed on production (the platform has run since July 2025); 18 GitHub Actions workflows on
+  self-hosted runners.
+- Grocery: **$0.0036 per assistant turn** and **18 of 18** spoken commands handled correctly in the
+  release gate (synthetic speech); the assistant and the MCP server run on one shared action core.
 - Distill: **64 tagged releases** in under two months, UI in Polish, English and German.
 - At work: starting a full migration run went from **1-3 days of manual, step-by-step work to about
   5 minutes**; the rest runs on its own.
@@ -53,8 +54,9 @@ architecture, the rules the agents work by, the integration and getting it safel
 
 ## Viewing the interactive map
 
-Open [`homelab/map/index.html`](homelab/map/index.html) in a browser (download the repository, or use GitHub Pages
-once it is enabled for this repository). It needs no server and loads nothing from the internet.
+Online: [davekadziola.github.io/ai-engineering-showcase/homelab/map](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)
+(GitHub Pages). Offline: download the repository and open `homelab/map/index.html` in a browser; it
+needs no server and loads nothing from the internet.
 
 ## Contact
 

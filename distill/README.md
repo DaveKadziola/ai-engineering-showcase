@@ -7,7 +7,7 @@ compendium.
 
 ## What it does
 
-- **Notes from many sources**: YouTube and a dozen other video platforms, posts and web articles.
+- **Notes from many sources**: YouTube and about 20 other video sites, posts and web articles.
   A worker follows chosen channels and lists new videos; nothing is processed until it is approved.
 - **Collection**: every video, note and inbox item with filters, a topic map and a meaning map, and
   search by title or by meaning.

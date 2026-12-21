@@ -1,31 +1,31 @@
-flowchart LR
+flowchart TB
   classDef ai fill:#e3f7f6,stroke:#1f8f89,color:#0d3b39
   classDef gate fill:#fdeceb,stroke:#c0392b,color:#4a1410
   classDef human fill:#fff4e0,stroke:#c77700,color:#3a2500
 
-  start(["One parameterised start<br/>(about 5 minutes)"]):::human
-  subgraph run ["Automated migration run"]
-    prep["Prepare the<br/>source version"]
-    conv["Convert code<br/>COBOL to Java"]
-    data["Migrate data<br/>DB2 to PostgreSQL"]
-    jobs["Convert batch jobs<br/>JCL to shell"]
-    test["Run tests"]
-    rep["Report"]
-    prep --> conv --> data --> jobs --> test --> rep
+  subgraph run ["Migration automation"]
+    direction TB
+    start(["One parameterised start, about 5 minutes"]):::human
+    prep["Prepare the source version"]
+    conv["Convert code: COBOL to Java"]
+    data["Migrate data: DB2 to PostgreSQL"]
+    jobs["Convert batch jobs: JCL to shell"]
+    test["Run tests and write the report"]
+    ckpt[("Checkpoints: an interrupted run<br/>resumes without redoing finished work")]
+    start --> prep --> conv --> data --> jobs --> test
+    conv -.-> ckpt
+    data -.-> ckpt
   end
-  ckpt[("Checkpoints:<br/>an interrupted run resumes<br/>without redoing finished work")]
-  start --> prep
-  conv -.-> ckpt
-  data -.-> ckpt
 
-  subgraph val ["AI-assisted change validation"]
-    ask["Does this fix address<br/>the reported issue?"]:::ai
-    verdict{"Evidence"}:::gate
-    yes["yes / no,<br/>with the evidence"]
-    unk["inconclusive:<br/>no guessing"]
-    ask --> verdict
-    verdict -- enough --> yes
-    verdict -- missing --> unk
+  subgraph val ["AI-assisted change validation, for fixes and pull requests"]
+    direction TB
+    fix["A fix for a reported issue"]
+    ask["AI analysis: does the fix<br/>address the reported issue?"]:::ai
+    verdict{"Enough evidence?"}:::gate
+    yes["Yes or no, with the evidence"]
+    unk["Inconclusive, no guessing"]
+    human(["Engineer decides"]):::human
+    fix --> ask --> verdict
+    verdict -- yes --> yes --> human
+    verdict -- no --> unk --> human
   end
-  rep --> ask
-  yes & unk --> human(["Engineer decides"]):::human
