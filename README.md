@@ -1,7 +1,7 @@
 # Building with AI agents, the way production software is built
 
 I am a mainframe engineer turned **AI automation and implementation engineer**. At work I modernize
-enterprise systems (COBOL and DB2 to Java and PostgreSQL on AWS) and bring AI agents into an
+enterprise systems (COBOL and DB2 to Java and PostgreSQL in the cloud) and bring AI agents into an
 engineering team. Outside work I build and run my own products and home platform with AI agents,
 using the same discipline a large company would: tests, DEV and production environments, release
 gates, backups that are proved by restoring them, and a cost limit on every AI call.
