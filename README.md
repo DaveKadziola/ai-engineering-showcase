@@ -1,10 +1,12 @@
-# Building with AI agents, the way production software is built
+# Mainframe modernization and AI automation, built to be checked
 
-I am a mainframe engineer turned **AI automation and implementation engineer**. At work I modernize
-enterprise systems (COBOL and DB2 to Java and PostgreSQL in the cloud) and bring AI agents into an
-engineering team. Outside work I build and run my own products and home platform with AI agents,
-using the same discipline a large company would: tests, DEV and production environments, release
-gates, backups that are proved by restoring them, and a cost limit on every AI call.
+I am a **mainframe modernization and AI automation engineer**. For 5+ years I have worked on large
+mainframe systems in the automotive industry; since 2025 I migrate them to Java and the cloud (COBOL to
+Java, DB2 and IDMS to PostgreSQL, JCL to shell), and I build the automation and AI-agent workflows
+that make that work faster and checkable. Outside work I build and run my own products and home
+platform with AI agents, using the same discipline a large company would: tests, DEV and production
+environments, release gates, backups that are proved by restoring them, and a cost limit on every
+AI call.
 
 This repository shows **how** that work is done: the workflow, the architecture and the results.
 
@@ -20,11 +22,11 @@ Each project has its own folder with a README, diagrams and screenshots.
 
 | Folder | What it shows |
 | --- | --- |
+| [`modernization/`](modernization/README.md) | Mainframe modernization: end-to-end migration automation (COBOL to Java, DB2/IDMS to PostgreSQL), resumable runs and AI agents in a migration team, without client details |
 | [`ai-workflow/`](ai-workflow/README.md) | How I work with AI agents: a shared knowledge base with rules, roles and skills, a coordinator with parallel threads, independent reviewer agents, DEV vs production, release gates, AI cost control |
 | [`homelab/`](homelab/README.md) | Home platform architecture with an interactive map, the repository structure and all workflows in outline: infrastructure as code, release gates, backups with a monthly restore proof |
 | [`grocery/`](grocery/README.md) | Case study: a voice assistant and an MCP server in a real app, about a third of a cent per assistant turn, measured on every release |
 | [`distill/`](distill/README.md) | Long videos and articles into notes with citations: knowledge base, fact-checks, MCP server, cost register |
-| [`modernization/`](modernization/README.md) | Enterprise modernization, generalised: migration automation and AI-assisted change validation, without employer details |
 
 [![How a change travels from an AI agent's branch to production](ai-workflow/agent-workflow.png)](ai-workflow/README.md)
 
@@ -39,16 +41,17 @@ The same pattern shows up at work and in my own projects:
 - **AI says "I don't know" and leaves the decision to a person.** An AI check that lacks evidence
   answers "inconclusive"; destructive actions wait for a human yes.
 
-## Some numbers (from the private repositories)
+## Some numbers
 
+- Mainframe migration: preparing each migration iteration went from **1-3 days of manual,
+  error-prone work to about 5 minutes**; conversion, data migration, tests and reports then run
+  unattended.
 - Home platform: **140+ releases** since October 2026, each tagged by CI only after its post-deploy
   tests passed on production (the platform has run since July 2025); 18 GitHub Actions workflows on
   self-hosted runners.
 - Grocery: **$0.0036 per assistant turn** and **18 of 18** spoken commands handled correctly in the
   release gate (synthetic speech); the assistant and the MCP server run on one shared action core.
 - Distill: **64 tagged releases** in under two months, UI in Polish, English and German.
-- At work: starting a full migration run went from **1-3 days of manual, step-by-step work to about
-  5 minutes**; the rest runs on its own.
 
 Most of the code in my projects is written by AI agents under my direction. My part is the
 architecture, the rules the agents work by, the integration and getting it safely to production.
