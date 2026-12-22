@@ -86,8 +86,19 @@ dialog#tbl.enc{width:min(760px,92vw)}dialog#tbl.enc h2{font-size:20px!important}
 <script src="map-data.js"></script>
 <script src="map-encyclopedia.js"></script>
 <script>
+// Theme: follows the system setting; ?theme=dark or ?theme=light overrides it.
+const THEME = new URLSearchParams(location.search).get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const DARK = THEME === 'dark';
+const DARK_MAP = {"#ffffff": "#161b22", "#f8fafc": "#11161d", "#f4f6f9": "#0d1117", "#111419": "#e6edf3", "#545f70": "#8b949e", "#202730": "#c9d1d9", "#303a47": "#b1bac4", "#bbc3d0": "#30363d", "#cad1dc": "#30363d", "#cfd6e0": "#21262d", "#d5dce6": "#262c36", "#a9b4c5": "#484f58", "#c2570c": "#f0883e", "#9a4408": "#ffa657", "#fdf0e3": "#2d1a0c", "#d4dce7": "#1c2430", "#8592a9": "#6e7681", "#ede6dc": "#2a2018", "#004883": "#79c0ff", "#eef0f4": "#161b22", "#e7d9c5": "#3a2c1c", "#cad2dd": "#30363d", "#bfc7d5": "#30363d", "#7f8fa4": "#6e7681", "#777777": "#8b949e", "#1b2430": "#000000"};
+const K = c => DARK ? (DARK_MAP[c.slice(0, 7).toLowerCase()] || c.slice(0, 7)) + c.slice(7) : c;
+const lift = c => { if (!DARK || !/^#[0-9a-f]{6}$/i.test(c || '')) return c; const n = parseInt(c.slice(1), 16), m = v => Math.round(v + (255 - v) * 0.38); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => m(v).toString(16).padStart(2, '0')).join(''); };
+if (DARK) {
+  document.documentElement.classList.add('dark');
+  const st = document.querySelector('style');
+  st.textContent = st.textContent.replace('color-scheme:light', 'color-scheme:dark').replace(/#[0-9a-fA-F]{6}/g, h => DARK_MAP[h.toLowerCase()] || h);
+}
 {
-const D = window.MAP_DATA; document.getElementById('rev').textContent = `public version · ${D.date}`;
+const D = window.MAP_DATA; if (DARK) { D.nodes.forEach(n => { n.stroke = lift(n.stroke); n.fill = K(n.fill || '#ffffff'); }); D.edges.forEach(e => { e.color = lift(e.color); }); D.labels.forEach(l => { l.color = lift(l.color); }); } document.getElementById('rev').textContent = `public version · ${D.date}`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const info = document.getElementById('info'), main = document.querySelector('main'), tip = document.getElementById('tip');
 const short = t => { const s = String(t || '').split(/ - | {2,}|\(/)[0].trim(); return s.length > 46 ? s.slice(0, s.lastIndexOf(' ', 44)) + '…' : s; };
@@ -110,15 +121,15 @@ D.edges.forEach(e => {
   els.push({group:'edges', data:{...e, se:`${a[0]-s.x}px ${a[1]-s.y}px`, te:`${b[0]-t.x}px ${b[1]-t.y}px`, sw:g.w.length ? g.w.join(' ') : '0.5', sd:g.d.length ? g.d.join(' ') : '0', straight: !g.w.length}});
 });
 D.labels.forEach(l => els.push({group:'nodes', data:{...l, elabel:true}, position:{x:l.x, y:l.y}}));
-const TABLE_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#545f70" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>');
+const TABLE_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + K('#545f70') + '" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>');
 const cy = cytoscape({
   container: document.getElementById('cy'), elements: els, autoungrabify: true, boxSelectionEnabled: false, minZoom: 0.04, maxZoom: 3, wheelSensitivity: 3.5,
   style: [
-    {selector:'node',style:{'shape':'round-rectangle','corner-radius':8,'width':'data(w)','height':'data(h)','background-color':'#ffffff','background-opacity':1,'border-color':'data(stroke)','border-width':1.5,'border-opacity':0.85,'label':'data(label)','color':'#111419','font-size':n => n.data('fs') * 0.92,'text-wrap':'wrap','text-max-width':n => n.data('w') - 12,'text-valign':'center','text-halign':'center','min-zoomed-font-size':8,'line-height':1.25,'z-index':n => 10 + n.data('dep')}},
+    {selector:'node',style:{'shape':'round-rectangle','corner-radius':8,'width':'data(w)','height':'data(h)','background-color':K('#ffffff'),'background-opacity':1,'border-color':'data(stroke)','border-width':1.5,'border-opacity':0.85,'label':'data(label)','color':K('#111419'),'font-size':n => n.data('fs') * 0.92,'text-wrap':'wrap','text-max-width':n => n.data('w') - 12,'text-valign':'center','text-halign':'center','min-zoomed-font-size':8,'line-height':1.25,'z-index':n => 10 + n.data('dep')}},
     {selector:'node[?container]',style:{'background-color':'data(stroke)','background-opacity':0.07,'border-opacity':0.6,'corner-radius':12,'text-valign':'top','text-margin-y':n => n.data('fs') * 1.6 + 6,'font-weight':600,'font-size':n => n.data('fs'),'color':'data(stroke)'}},
-    {selector:'node[?table]',style:{'background-color':'#d4dce7','border-style':'dashed','border-color':'#8592a9','border-width':2,'text-valign':'center','text-margin-y':14,'font-size':18,'font-weight':600,'color':'#202730','background-image':TABLE_ICON,'background-width':26,'background-height':26,'background-position-y':'30%','background-clip':'none','label':n => n.data('title') + '\nTable'}},
+    {selector:'node[?table]',style:{'background-color':K('#d4dce7'),'border-style':'dashed','border-color':K('#8592a9'),'border-width':2,'text-valign':'center','text-margin-y':14,'font-size':18,'font-weight':600,'color':K('#202730'),'background-image':TABLE_ICON,'background-width':26,'background-height':26,'background-position-y':'30%','background-clip':'none','label':n => n.data('title') + '\nTable'}},
     {selector:'node[?dashed]',style:{'border-style':'dashed'}},
-    {selector:'node[?elabel]',style:{'shape':'round-rectangle','corner-radius':5,'width':'data(w)','height':'data(h)','background-color':'#f4f6f9','border-color':'data(color)','border-width':1,'border-opacity':0.8,'color':'data(color)','font-size':12.5,'font-weight':600,'label':'data(label)','text-wrap':'none','z-index':900,'min-zoomed-font-size':8}},
+    {selector:'node[?elabel]',style:{'shape':'round-rectangle','corner-radius':5,'width':'data(w)','height':'data(h)','background-color':K('#f4f6f9'),'border-color':'data(color)','border-width':1,'border-opacity':0.8,'color':'data(color)','font-size':12.5,'font-weight':600,'label':'data(label)','text-wrap':'none','z-index':900,'min-zoomed-font-size':8}},
     {selector:'edge',style:{'curve-style':'segments','segment-weights':'data(sw)','segment-distances':'data(sd)','edge-distances':'endpoints','source-endpoint':'data(se)','target-endpoint':'data(te)','line-color':'data(color)','target-arrow-color':'data(color)','source-arrow-color':'data(color)','width':2,'line-opacity':0.85,'target-arrow-shape':'triangle','arrow-scale':0.9,'z-index':500,'segment-radius':8,'radius-type':'arc-radius'}},
     {selector:'edge[?straight]',style:{'curve-style':'straight'}},
     {selector:'edge[!end]',style:{'target-arrow-shape':'none'}},
@@ -127,11 +138,11 @@ const cy = cytoscape({
     {selector:'edge.far',style:{'width':4,'line-opacity':0.45,'arrow-scale':0.6}},
     {selector:'node.dim',style:{'opacity':0.25}},
     {selector:'edge.dim, node[?elabel].dim',style:{'opacity':0.07}},
-    {selector:'.hit',style:{'border-color':'#c2570c','border-width':2.5,'border-opacity':1,'underlay-color':'#c2570c','underlay-opacity':0.22,'underlay-padding':10,'underlay-shape':'round-rectangle'}},
-    {selector:'node[?container].hit',style:{'background-color':'#c2570c','background-opacity':0.05}},
-    {selector:'node[?table].hit',style:{'background-color':'#ede6dc','background-opacity':1}},
+    {selector:'.hit',style:{'border-color':K('#c2570c'),'border-width':2.5,'border-opacity':1,'underlay-color':K('#c2570c'),'underlay-opacity':0.22,'underlay-padding':10,'underlay-shape':'round-rectangle'}},
+    {selector:'node[?container].hit',style:{'background-color':K('#c2570c'),'background-opacity':0.05}},
+    {selector:'node[?table].hit',style:{'background-color':K('#ede6dc'),'background-opacity':1}},
     {selector:'edge.hi',style:{'width':3.2,'line-opacity':1,'line-style':'dashed','line-dash-pattern':[10, 6],'z-index':950}},
-    {selector:'node[?elabel].lit',style:{'border-width':1.5,'background-color':'#f4f6f9','z-index':960}},
+    {selector:'node[?elabel].lit',style:{'border-width':1.5,'background-color':K('#f4f6f9'),'z-index':960}},
     {selector:'.off',style:{'display':'none'}}
   ],
   layout:{name:'preset', fit:true, padding:24}
@@ -142,7 +153,7 @@ let dash = 0; (function tick() { dash -= 0.6; const h = cy.$('edge.hi'); if (h.l
 // ---- Line filters (poster layers). Click toggles, Alt+click or double click shows only this kind.
 const on = Object.fromEntries(Object.keys(D.legend).map(k => [k, true]));
 const applyF = () => { cy.elements('edge, node[?elabel]').forEach(x => x.toggleClass('off', on[x.data('kind')] === false)); document.querySelectorAll('#chips .chip').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.k])); };
-document.getElementById('chips').innerHTML = Object.entries(D.legend).map(([k, l]) => `<button class="chip" aria-pressed="true" data-k="${k}" title="Click: on or off. Double click: only this kind."><i style="background:${legendColor[k] || '#777777'};color:${legendColor[k] || '#777777'}"></i>${esc(l)}</button>`).join(' ');
+document.getElementById('chips').innerHTML = Object.entries(D.legend).map(([k, l]) => `<button class="chip" aria-pressed="true" data-k="${k}" title="Click: on or off. Double click: only this kind."><i style="background:${legendColor[k] || K('#777777')};color:${legendColor[k] || K('#777777')}"></i>${esc(l)}</button>`).join(' ');
 const chipsEl = document.getElementById('chips');
 chipsEl.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const k = b.dataset.k; if (ev.altKey) { Object.keys(on).forEach(x => on[x] = x === k); } else on[k] = !on[k]; applyF(); });
 chipsEl.addEventListener('dblclick', ev => { const b = ev.target.closest('button'); if (!b) return; Object.keys(on).forEach(x => on[x] = x === b.dataset.k); applyF(); });
@@ -150,7 +161,7 @@ const allOn = () => { Object.keys(on).forEach(k => on[k] = true); applyF(); };
 document.getElementById('all').onclick = allOn;
 // ---- Panel helpers
 const TYPE = n => n.data('dep') === 0 && n.data('container') ? 'Section' : /^VM:/.test(n.data('title')) ? 'Virtual machine' : /^Container:/.test(n.data('title')) ? 'Container' : n.data('container') ? 'Group' : 'Box';
-const intro = `<span class="badge" style="color:#c2570c">How to read it</span><h2>The whole home platform on one map</h2>
+const intro = `<span class="badge" style="color:${K('#c2570c')}">How to read it</span><h2>The whole home platform on one map</h2>
 <p class="lead">Built from the architecture diagram of the private repository. Boxes and arrows are the real ones; names are generic, and addresses, ports, versions and product names are left out on purpose.</p>
 <p class="k">Navigation</p><ul style="cursor:default">
 <li style="cursor:default">Click a box: what it is, what is inside and every arrow. The ? button says what it is for and why it is built that way.</li>
@@ -206,7 +217,7 @@ function showNode(n, noHist) {
   const num = null;
   const via = num ? cy.edges().filter(e => !e.connectedNodes().some(x => x.same(n)) && new RegExp('\\b' + num + '\\b').test(e.data('label'))) : cy.collection();
   main.classList.toggle('wide', false);
-  const color = d.table ? '#545f70' : d.stroke;
+  const color = d.table ? K('#545f70') : d.stroke;
   info.innerHTML = crumbs(id) + `${ENC[id] ? `<button class="qm" id="enc" title="Encyclopedia: what it does and why (?)" aria-label="About this box">?</button>` : ''}<span class="badge" style="color:${color}">${TYPE(n)}</span><h2>${mono(d.title)}</h2>`
     + `<div class="acts">${list.length || inner.connectedEdges().length ? '<button class="chip" id="up" title="Follows the arrows backwards, step by step">← Where it comes from</button><button class="chip" id="follow" title="Follows the arrows forward, step by step">Where it leads →</button>' : ''}</div>`
     + (d.table ? `<p class="lead">The table opens in a window. <button class="chip" id="opentbl">Show the table</button></p>` : (body ? `<div class="txt">${mono(body)}</div>` : ''))
@@ -270,7 +281,7 @@ function follow(n, dir = 'out', noHist) {
   // keep names readable: never zoom out past the middle level; start from the box and its first step
   { const bb = seen.boundingBox(), zf = Math.min(1.0, (cy.width() - pad(cy.width())) / bb.w, (cy.height() - pad(cy.height())) / bb.h);
     if (zf >= 0.3) view(seen.union(es), 1.0); else if (!restoring) { cy.stop(true); const first = steps.length ? (dir === 'in' ? steps[0].sources() : steps[0].targets()) : cy.collection(); cy.animate({zoom: 0.3, center: {eles: n.union(first)}, duration: 320, easing: 'ease-in-out-cubic'}); } }
-  const c = dir === 'in' ? '#004883' : '#9a4408';
+  const c = dir === 'in' ? K('#004883') : K('#9a4408');
   info.innerHTML = crumbs(n.id()) + `<span class="badge" style="color:${c}">${dir === 'in' ? 'Where it comes from' : 'Where it leads'}</span><h2>${mono(n.data('title'))}</h2>`
     + `<div class="acts"><button class="chip" data-id="${esc(n.id())}">← back to the box</button><button class="chip" id="${dir === 'in' ? 'follow' : 'up'}" data-n="${esc(n.id())}">${dir === 'in' ? 'Where it leads →' : '← Where it comes from'}</button></div>`
     + (steps.length ? `<p class="lead">${es.length} arrows in ${steps.length} steps, ${seen.length - 1} places.</p>` + steps.map((st, k) => `<p class="k">Step ${k + 1}</p><ul>${st.map(e => `<li data-eid="${esc(e.id())}" tabindex="0" style="border-left-color:${e.data('color')}">${esc(short(e.source().data('title')))} → ${esc(short(e.target().data('title')))}<span>${mono(e.data('label'))}</span></li>`).join('')}</ul>`).join('') : '<p class="lead">No arrows in this direction.</p>');
@@ -282,7 +293,7 @@ function showFlow(name, noHist) {
   const ns = es.connectedNodes(); focus(es.union(ns).union(labs).union(cy.collection(ns.map(x => chain(x.id()).map(p => cy.getElementById(p))).flat())));
   es.addClass('hi'); labs.addClass('lit'); view(es.union(ns), 1.0);
   document.querySelectorAll('#flows .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === name));
-  info.innerHTML = `<span class="badge" style="color:#c2570c">Flow</span><h2>${esc(name)}</h2><p class="lead">${es.length} arrows, in the order of the flow:</p><ul>${es.map(e => `<li data-eid="${esc(e.id())}" tabindex="0" style="border-left-color:${e.data('color')}">${esc(short(e.source().data('title')))} → ${esc(short(e.target().data('title')))}<span>${mono(e.data('label'))}</span></li>`).join('')}</ul>`;
+  info.innerHTML = `<span class="badge" style="color:${K('#c2570c')}">Flow</span><h2>${esc(name)}</h2><p class="lead">${es.length} arrows, in the order of the flow:</p><ul>${es.map(e => `<li data-eid="${esc(e.id())}" tabindex="0" style="border-left-color:${e.data('color')}">${esc(short(e.source().data('title')))} → ${esc(short(e.target().data('title')))}<span>${mono(e.data('label'))}</span></li>`).join('')}</ul>`;
 }
 document.getElementById('flows').innerHTML = Object.keys(D.flows).map(f => `<button class="chip flow" aria-pressed="false" data-f="${esc(f)}">${esc(f)}</button>`).join(' ');
 document.getElementById('flows').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.getAttribute('aria-pressed') === 'true') return reset(); showFlow(b.dataset.f); });
@@ -376,7 +387,7 @@ let qt; document.getElementById('q').addEventListener('input', ev => { clearTime
   const ns = cy.collection(nodes);
   focus(ns.union(edges).union(edges.connectedNodes()).union(cy.collection(edges.map(lblOf))).union(cy.collection(nodes.map(n => chain(n.id())).flat().map(p => cy.getElementById(p)))));
   ns.addClass('hit'); edges.addClass('hi');
-  info.innerHTML = `<span class="badge" style="color:#c2570c">Search</span><h2>"${esc(q)}": ${nodes.length + edges.length}</h2>`
+  info.innerHTML = `<span class="badge" style="color:${K('#c2570c')}">Search</span><h2>"${esc(q)}": ${nodes.length + edges.length}</h2>`
     + (nodes.length ? `<p class="k">Boxes</p><ul>${nodes.map(n => `<li data-id="${esc(n.id())}" tabindex="0" style="border-left-color:${n.data('stroke')}">${mono(short(n.data('title')))}<span>${mono(snip(n.data('text').toLowerCase().includes(q) ? n.data('text') : runText(n.id()), q))}</span><span>${esc(chain(n.id()).map(p => short(byId[p].title)).join(' › '))}</span></li>`).join('')}</ul>` : '')
     + (edges.length ? `<p class="k">Arrows</p><ul>${edges.map(e => `<li data-eid="${esc(e.id())}" tabindex="0" style="border-left-color:${e.data('color')}">${mono(e.data('label'))}<span>${esc(short(e.source().data('title')))} → ${esc(short(e.target().data('title')))}</span></li>`).join('')}</ul>` : '');
   const all = ns.union(edges.connectedNodes()), bb = all.boundingBox(), whole = cy.nodes().boundingBox();
@@ -391,9 +402,9 @@ function mini() {
   const ox = (mc.width - bb.w * MK) / 2, oy = (mc.height - bb.h * MK) / 2; MB.ox = ox; MB.oy = oy;
   mx.clearRect(0, 0, mc.width, mc.height);
   cy.nodes('[?container], [?table]').filter(n => n.data('dep') <= 1).forEach(n => { const d = n.data(); const x = ox + (d.x - d.w/2 - bb.x1) * MK, y = oy + (d.y - d.h/2 - bb.y1) * MK;
-    mx.fillStyle = d.table ? '#00000010' : d.stroke + '30'; mx.fillRect(x, y, d.w * MK, d.h * MK); mx.strokeStyle = d.table ? '#a9b4c5' : d.stroke + 'aa'; mx.lineWidth = 1; mx.strokeRect(x, y, d.w * MK, d.h * MK);
-    const m = d.dep === 0 && (d.title.match(/^(\d)\./) || [])[1]; if (m) { mx.fillStyle = '#111419'; mx.font = '600 20px Inter, system-ui, sans-serif'; mx.fillText(m, x + 6, y + 22); } });
-  const e = cy.extent(); mx.fillStyle = '#c2570c1a'; mx.strokeStyle = '#c2570c'; mx.lineWidth = 2;
+    mx.fillStyle = d.table ? (DARK ? '#ffffff12' : '#00000010') : d.stroke + '30'; mx.fillRect(x, y, d.w * MK, d.h * MK); mx.strokeStyle = d.table ? K('#a9b4c5') : d.stroke + 'aa'; mx.lineWidth = 1; mx.strokeRect(x, y, d.w * MK, d.h * MK);
+    const m = d.dep === 0 && (d.title.match(/^(\d)\./) || [])[1]; if (m) { mx.fillStyle = K('#111419'); mx.font = '600 20px Inter, system-ui, sans-serif'; mx.fillText(m, x + 6, y + 22); } });
+  const e = cy.extent(); mx.fillStyle = K('#c2570c1a'); mx.strokeStyle = K('#c2570c'); mx.lineWidth = 2;
   const vx = ox + (e.x1 - bb.x1) * MK, vy = oy + (e.y1 - bb.y1) * MK; mx.fillRect(vx, vy, e.w * MK, e.h * MK); mx.strokeRect(vx, vy, e.w * MK, e.h * MK);
   miniEl.classList.toggle('faded', cy.zoom() <= fitZ * 1.15);
 }
@@ -403,8 +414,8 @@ mc.addEventListener('pointermove', ev => { if (mdrag) miniGo(ev); }); mc.addEven
 let mq = false; cy.on('viewport', () => { if (!mq) { mq = true; requestAnimationFrame(() => { mq = false; mini(); }); } });
 // ---- Overview titles (semantic zoom)
 const tops = cy.nodes('[?container], [?table]').filter(n => n.data('dep') <= 2 && !n.data('elabel'));
-cy.add(tops.map(n => ({group:'nodes', data:{id:'T_' + n.id(), ttl:short(n.data('title')), tc:n.data('table') ? '#202730' : n.data('stroke'), forId:n.id(), dep:n.data('dep'), w:n.data('w'), h:1, fs:12, fill:'#000000', stroke:'#000000', label:''}, position:{x:n.position('x'), y:n.position('y') - (n.data('table') ? 0 : n.data('h') / 2)}})));
-cy.style().selector('node[ttl]').style({'shape':'rectangle','width':1,'height':1,'background-opacity':0,'border-width':0,'label':'data(ttl)','color':'data(tc)','font-weight':700,'text-valign':'bottom','text-halign':'center','text-wrap':'ellipsis','text-outline-color':'#f4f6f9','text-outline-opacity':1,'z-index':999,'events':'no','min-zoomed-font-size':0}).update();
+cy.add(tops.map(n => ({group:'nodes', data:{id:'T_' + n.id(), ttl:short(n.data('title')), tc:n.data('table') ? K('#202730') : n.data('stroke'), forId:n.id(), dep:n.data('dep'), w:n.data('w'), h:1, fs:12, fill:K('#000000'), stroke:K('#000000'), label:''}, position:{x:n.position('x'), y:n.position('y') - (n.data('table') ? 0 : n.data('h') / 2)}})));
+cy.style().selector('node[ttl]').style({'shape':'rectangle','width':1,'height':1,'background-opacity':0,'border-width':0,'label':'data(ttl)','color':'data(tc)','font-weight':700,'text-valign':'bottom','text-halign':'center','text-wrap':'ellipsis','text-outline-color':K('#f4f6f9'),'text-outline-opacity':1,'z-index':999,'events':'no','min-zoomed-font-size':0}).update();
 const T = cy.nodes('[ttl]').sort((a, b) => a.data('dep') - b.data('dep')), leaves = cy.nodes('[text][!container][!table]'), EL = cy.nodes('[?elabel]');
 const TF = [15, 12.5, 11];
 // Three levels: far = only section titles; middle = titles of hosts/VMs and box names; near = full text and arrow labels.
