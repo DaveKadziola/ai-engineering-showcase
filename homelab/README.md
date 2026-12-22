@@ -80,8 +80,6 @@ freely; production changes only through the release flow described in
 
 ![The backup flow on the interactive map](assets/map-backup.png)
 
-<img src="assets/map-phone.png" alt="The backup flow on a phone" width="260">
-
 ## Operations
 
 - Uptime checks for every service and backup stream, host metrics and push alerts to the phone.

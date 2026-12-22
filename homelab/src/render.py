@@ -41,8 +41,6 @@ with sync_playwright() as p:
     page.evaluate("() => { window.__go('risk-gate'); }")
     page.wait_for_timeout(700)
     page.screenshot(path=ROOT / "assets/map-box.png")
-    phone = {"viewport": {"width": 390, "height": 844}, "device_scale_factor": 3, "is_mobile": True, "has_touch": True}
-    open_map(browser, "backup", **phone).screenshot(path=ROOT / "assets/map-phone.png")
 
     if MEDIA:
         made = []
