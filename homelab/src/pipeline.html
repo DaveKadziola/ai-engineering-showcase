@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../diagrams/style.css"></head><body>
+<div class="card">
+ <div class="bar"><span class="dot"></span><b>release.yml</b> · feature branch → DEV → production · GitHub Actions</div>
+ <div class="body">
+  <h2>From a feature branch to a tested production release</h2>
+  <div class="sub">DEV is a real rehearsal. Production runs only what was planned, judged and tested on DEV.</div>
+  <div class="sec">
+   <div class="stat"><span class="cap">Releases since October 2026</span><span class="new">140+</span><span class="cap">a tag means tested on production, not merged</span></div>
+   <div class="lane"><div class="who"><b>Pull request</b>to the integration branch</div>
+    <div class="row">
+     <div class="step"><div class="n">source</div><div class="t">Feature branch</div><div class="d">one change, one owner</div></div><div class="arrow">→</div>
+     <div class="step gate"><div class="n">check</div><div class="t">Validate</div><div class="d">lint, render, secret scan, script self-tests</div></div><div class="arrow">+</div>
+     <div class="step gate"><div class="n">check</div><div class="t">Infrastructure plan, DEV</div><div class="d">read-only credential</div></div></div></div>
+   <div class="down">↓ auto-merge when green</div>
+   <div class="lane"><div class="who"><b>DEV</b>automatic after the merge</div>
+    <div class="row">
+     <div class="step ok"><div class="t"><span class="chk">✓</span>Infrastructure apply</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="t"><span class="chk">✓</span>Apps deploy</div><div class="d">the production playbooks</div></div><div class="arrow">→</div>
+     <div class="step gate"><div class="t">Test suites</div><div class="d">on DEV</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="t"><span class="chk">✓</span>Status on the commit</div></div></div></div>
+   <div class="down">↓ release pull request to main</div>
+   <div class="lane"><div class="who"><b>Release PR</b>to main</div>
+    <div class="row">
+     <div class="step gate"><div class="n">proof</div><div class="t">Needs the DEV status</div><div class="d">of the same commit</div></div><div class="arrow">→</div>
+     <div class="step gate"><div class="n">check</div><div class="t">Infrastructure plan, production</div><div class="d">read-only credential</div></div><div class="arrow">→</div>
+     <div class="step human"><div class="n">person</div><div class="t">Owner consents</div></div></div></div>
+   <div class="down">↓ started by hand</div>
+   <div class="lane"><div class="who"><b>Prod infrastructure</b>one write at a time</div>
+    <div class="row">
+     <div class="step"><div class="t">Plan again</div><div class="d">and classify it with a script</div></div><div class="arrow">→</div>
+     <div class="step gate" style="flex:.9"><div class="n">gate</div><div class="t">Risky?</div><div class="d">delete, replace, any VM change, unknown type</div></div><div class="arrow">→</div>
+     <div class="fork">
+      <div class="step ok" style="flex:none"><div class="n">no</div><div class="t">Goes straight on</div></div>
+      <div class="step human" style="flex:none"><div class="n">yes</div><div class="t">Stops unless the owner allows this plan</div></div>
+     </div><div class="arrow">→</div>
+     <div class="step ok"><div class="t"><span class="chk">✓</span>Apply</div><div class="d">only the plan with the same digest</div></div></div></div>
+   <div class="down">↓</div>
+   <div class="lane"><div class="who"><b>Prod apps</b>same queue</div>
+    <div class="row">
+     <div class="step"><div class="t">Deploy</div><div class="d">what changed since the last tag</div></div><div class="arrow">→</div>
+     <div class="step gate"><div class="t">Test suites</div><div class="d">on production</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="t"><span class="chk">✓</span>Tag and release notes</div></div></div></div>
+   <div class="fail"><span class="x">✕</span> problem found later → roll back to an older tag; the rollback stops when data or infrastructure changed</div>
+  </div>
+  <div class="legend"><span style="--c:var(--run)">check or gate</span><span style="--c:#f0883e">person decides</span><span style="--c:var(--ok)">done automatically</span></div>
+ </div></div></body></html>

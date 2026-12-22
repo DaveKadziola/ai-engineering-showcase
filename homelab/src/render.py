@@ -2,7 +2,7 @@
 
   python homelab/src/render.py      # needs playwright with Chromium and pillow
 
-pipeline.png is rendered separately from pipeline.mmd (root README, "Diagram sources").
+pipeline.png is rendered from pipeline.html by diagrams/render.js (root README, "Diagram sources").
 """
 import pathlib
 
