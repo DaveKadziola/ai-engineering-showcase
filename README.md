@@ -69,9 +69,9 @@ MCP connector is available on request.
 
 ## Diagram sources
 
-Diagrams are rendered from the Mermaid sources in each folder's `src/` with
-[mermaid-cli](https://github.com/mermaid-js/mermaid-cli), for example:
+Each diagram is a small HTML page in its folder's `src/`, styled by `diagrams/style.css` to match the
+profile banner. Render them all to PNG with [Playwright](https://playwright.dev):
 
 ```sh
-npx -p @mermaid-js/mermaid-cli mmdc -c mermaid-config.json -i grocery/src/grocery-turn.mmd -o grocery/assets/grocery-turn.png -s 2 -b white
+node diagrams/render.js
 ```

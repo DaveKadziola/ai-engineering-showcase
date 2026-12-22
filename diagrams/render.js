@@ -1,0 +1,20 @@
+// Renders each diagram's HTML source to a PNG with Playwright.
+// Usage: node diagrams/render.js   (from the repository root)
+const path = require('path');
+const { chromium } = require('playwright');
+const jobs = [
+  ['ai-workflow/src/agent-workflow.html', 'ai-workflow/agent-workflow.png'],
+  ['ai-workflow/src/orchestration.html', 'ai-workflow/orchestration.png'],
+  ['grocery/src/grocery-turn.html', 'grocery/assets/grocery-turn.png'],
+  ['modernization/src/modernization.html', 'modernization/modernization.png'],
+];
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1240, height: 900 }, deviceScaleFactor: 2 });
+  for (const [src, out] of jobs) {
+    await page.goto('file://' + path.resolve(src));
+    await (await page.$('.card')).screenshot({ path: out, omitBackground: true });
+    console.log(out);
+  }
+  await browser.close();
+})();

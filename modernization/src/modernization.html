@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../diagrams/style.css"></head><body>
+<div class="card">
+ <div class="bar"><span class="dot"></span><b>migration.yml</b> · one parameterised run · COBOL → Java &amp; cloud</div>
+ <div class="body">
+  <h2>Mainframe migration, automated end to end</h2>
+  <div class="sub">From COBOL analysis through conversion to user acceptance testing, with AI agents checking the fixes.</div>
+
+  <div class="sec">
+   <div class="lab">Migration pipeline <i></i> Jenkins · Docker · Astadia · Python</div>
+   <div class="stat"><span class="cap">Preparing an iteration</span><span class="old">1–3 days manual</span><span class="new">≈ 5 min</span><span class="cap">then everything below runs unattended</span></div>
+   <div class="row">
+    <div class="step ok"><div class="n">01</div><div class="t"><span class="chk">✓</span>Prepare</div><div class="d">source version, parameters, target environment</div></div><div class="arrow">→</div>
+    <div class="step ok"><div class="n">02</div><div class="t"><span class="chk">✓</span>Convert code</div><div class="d">COBOL, COBOL/IDMS → Java with Astadia tools, then repeatable patches</div></div><div class="arrow">→</div>
+    <div class="step ok"><div class="n">03</div><div class="t"><span class="chk">✓</span>Migrate data</div><div class="d">DB2, IDMS → PostgreSQL, checked against the source</div></div><div class="arrow">→</div>
+    <div class="step ok"><div class="n">04</div><div class="t"><span class="chk">✓</span>Batch jobs</div><div class="d">JCL → shell scripts</div></div><div class="arrow">→</div>
+    <div class="step ok"><div class="n">05</div><div class="t"><span class="chk">✓</span>Test &amp; report</div><div class="d">parity with the mainframe, a report for every run</div></div>
+   </div>
+   <div class="track"><span>checkpoints</span><span class="ln"></span><span>an interrupted run resumes and skips finished work</span></div>
+   <div style="margin-top:14px"><span class="pill">Jenkins pipeline in Docker containers</span><span class="pill">Python · Bash · PowerShell tooling</span><span class="pill">recurring fixes as tested patches</span><span class="pill">targets: AWS or Azure, per client</span><span class="pill">COBOL analysis → conversion → UAT</span></div>
+  </div>
+
+  <div class="sec">
+   <div class="lab">AI-assisted change validation <i></i> for fixes and pull requests</div>
+   <div class="row">
+    <div class="step"><div class="n">input</div><div class="t">A fix for a reported issue</div><div class="d">ticket, diff, test results; same for a pull request</div></div><div class="arrow">→</div>
+    <div class="step ai"><div class="n">agent</div><div class="t">Does the fix address the issue?</div><div class="d">roles that plan, execute and check; MCP to code, tickets, docs and CI</div></div><div class="arrow">→</div>
+    <div class="step gate" style="flex:.8"><div class="n">gate</div><div class="t">Enough evidence?</div><div class="d">tests, logs, the original report</div></div><div class="arrow">→</div>
+    <div class="fork">
+     <div class="step ok" style="flex:none"><div class="n">enough</div><div class="t"><span class="chk">✓</span>Yes or no, with the evidence</div></div>
+     <div class="step gate" style="flex:none"><div class="n">not enough</div><div class="t"><span class="chk" style="background:var(--run)">?</span>Inconclusive, no guessing</div></div>
+    </div><div class="arrow">→</div>
+    <div class="step human"><div class="n">person</div><div class="t">Engineer decides</div><div class="d">a passing test is not proof the defect is fixed</div></div>
+   </div>
+  </div>
+ <div class="legend"><span style="--c:var(--ok)">automated, unattended</span><span style="--c:var(--ai)">AI agent</span><span style="--c:var(--run)">gate</span><span style="--c:#f0883e">person decides</span></div>
+ </div>
+</div></body></html>

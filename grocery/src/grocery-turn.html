@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../diagrams/style.css"></head><body>
+<div class="card">
+ <div class="bar"><span class="dot"></span><b>assistant-turn</b> · hold, speak, done · one model call per turn</div>
+ <div class="body">
+  <h2>One voice turn in Grocery</h2>
+  <div class="sub">The model proposes. The server checks, runs and reports only what actually happened.</div>
+  <div class="sec">
+   <div class="stat"><span class="cap">Cost of one turn</span><span class="new">$0.0036</span><span class="cap">audio in, plan out, no second call to write the reply</span></div>
+   <div class="row">
+    <div class="step"><div class="n">01 · phone</div><div class="t">Hold and speak</div><div class="d">audio up to 60 s</div></div><div class="arrow">→</div>
+    <div class="step"><div class="n">02 · server</div><div class="t">Board snapshot</div><div class="d">ids swapped for short refs, valid for one turn</div></div><div class="arrow">→</div>
+    <div class="step ai"><div class="n">03 · model</div><div class="t">One call</div><div class="d">audio in, a plan of tool calls by ref out</div></div><div class="arrow">→</div>
+    <div class="step gate"><div class="n">04 · server</div><div class="t">Checks</div><div class="d">unknown refs and tools refused; deletes wait for a yes</div></div><div class="arrow">→</div>
+    <div class="step"><div class="n">05 · core</div><div class="t">Action core</div><div class="d">runs as the user, logs for undo</div></div><div class="arrow">→</div>
+    <div class="step ok"><div class="n">06</div><div class="t"><span class="chk">✓</span>Reply</div><div class="d">from what actually ran</div></div>
+   </div>
+   <div class="row" style="margin-top:14px;align-items:center">
+    <div style="flex:4"></div>
+    <div class="step" style="flex:2.2;border-style:dashed;border-color:var(--acc)"><div class="n">also</div><div class="t">Claude and other MCP clients</div><div class="d">same action core, signed in with OAuth</div></div>
+    <div style="flex:.9;color:var(--acc);padding-left:12px">↑ same core</div>
+   </div>
+  </div>
+  <div class="legend"><span style="--c:var(--ai)">model</span><span style="--c:var(--run)">server gate</span><span style="--c:var(--ok)">result</span></div>
+ </div></div></body></html>

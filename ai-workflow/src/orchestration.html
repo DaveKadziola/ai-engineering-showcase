@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../diagrams/style.css"></head><body>
+<div class="card">
+ <div class="bar"><span class="dot"></span><b>orchestration.yml</b> · a coordinator, parallel threads, independent checkers</div>
+ <div class="body">
+  <h2>Many agents, one owner per change</h2>
+  <div class="sub">Agents that write code never review their own work.</div>
+  <div class="sec">
+   <div class="row" style="gap:16px;align-items:center">
+    <div class="step human" style="flex:.8"><div class="n">person</div><div class="t">Operator</div><div class="d">goals and decisions</div></div>
+    <div class="arrow">⇄</div>
+    <div class="hub" style="flex:1.4"><div class="n" style="font-size:12px;color:var(--mute)">agent</div><div class="t" style="font-weight:600">Coordinator</div><div class="d" style="font-size:13px;color:var(--mute)">splits the work, starts threads, keeps one owner per change</div></div>
+    <div class="arrow">⇠</div>
+    <div class="kb" style="flex:1.1"><div style="font-size:12px;color:var(--mute)">shared knowledge base</div><div style="font-weight:600">rules · roles · skills · lessons</div><div style="font-size:13px;color:var(--mute)">every project and every agent reads it</div></div>
+   </div>
+   <div class="down" style="margin-left:0">↓ ↓ ↓ threads run in parallel</div>
+   <div class="row" style="gap:14px;margin-top:8px">
+    <div class="thread"><div class="h">thread · feature A</div><div class="mini ai">Implementer</div><div class="mini gate">Spec reviewer</div><div class="mini gate">Code-quality reviewer</div></div>
+    <div class="thread"><div class="h">thread · feature B</div><div class="mini ai">Implementer</div><div class="mini gate">Spec reviewer</div><div class="mini gate">Code-quality reviewer</div></div>
+    <div class="thread"><div class="h">thread · release or ops</div><div class="mini ai">Release</div><div class="mini ai">Prod read, read-only</div><div class="mini human">Step list for one consent</div></div>
+   </div>
+   <div class="down" style="margin-left:0">↓</div>
+   <div class="row" style="margin-top:8px">
+    <div class="step gate"><div class="n">fresh agent</div><div class="t">Final acceptance review</div><div class="d">checks the branch against the operator's original words</div></div><div class="arrow">→</div>
+    <div class="step gate"><div class="n">CI</div><div class="t">Required gates</div><div class="d">tests, lint, plans</div></div><div class="arrow">→</div>
+    <div class="step ok"><div class="n">done</div><div class="t"><span class="chk">✓</span>Merge, DEV, release</div></div>
+   </div>
+  </div>
+  <div class="legend"><span style="--c:var(--ai)">does the work</span><span style="--c:var(--run)">checks the work</span><span style="--c:#f0883e">person decides</span><span style="--c:var(--ok)">result</span></div>
+ </div></div></body></html>

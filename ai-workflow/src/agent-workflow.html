@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../diagrams/style.css"></head><body>
+<div class="card">
+ <div class="bar"><span class="dot"></span><b>change.yml</b> · from an agent's branch to production · one change, one owner</div>
+ <div class="body">
+  <h2>How a change travels from an AI agent to production</h2>
+  <div class="sub">Agents work alone on DEV. Gates and a person stand between them and production.</div>
+  <div class="sec">
+   <div class="lane"><div class="who"><b>Operator</b>sets the goal</div>
+    <div class="row"><div class="step human"><div class="n">input</div><div class="t">Goal and acceptance criteria</div><div class="d">what done means, in the operator's own words</div></div></div></div>
+   <div class="down">↓</div>
+   <div class="lane"><div class="who"><b>Agent thread</b>one per task</div>
+    <div class="row">
+     <div class="step ai"><div class="n">01</div><div class="t">Reads the shared rules</div><div class="d">verify before claiming, boundaries, roles, consents, cost limits</div></div><div class="arrow">→</div>
+     <div class="step ai"><div class="n">02</div><div class="t">Plans, codes, tests</div><div class="d">on its own branch, with tests next to the code</div></div><div class="arrow">→</div>
+     <div class="step ai"><div class="n">03</div><div class="t">Deploys to DEV</div><div class="d">and tests there without asking</div></div></div></div>
+   <div class="down">↓ pull request</div>
+   <div class="lane"><div class="who"><b>Integration</b>automatic</div>
+    <div class="row">
+     <div class="step gate"><div class="t"><span class="chk" style="background:var(--run)">!</span>Required checks</div><div class="d">lint, tests, infrastructure plan on every PR</div><div class="d" style="color:var(--red)">↺ fail: the agent fixes it and pushes again</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="t"><span class="chk">✓</span>Auto-merge when green</div><div class="d">DEV apply, deploy, post-deploy tests</div></div></div></div>
+   <div class="down">↓ release PR</div>
+   <div class="lane"><div class="who"><b>Release</b>production</div>
+    <div class="row">
+     <div class="step gate"><div class="n">risk</div><div class="t">Prod plan, read-only</div><div class="d">a script classifies it; a risky plan stops</div></div><div class="arrow">→</div>
+     <div class="step human"><div class="n">person</div><div class="t">Operator consent</div><div class="d">standing consent when nothing in the infrastructure changes</div></div><div class="arrow">→</div>
+     <div class="step"><div class="n">deploy</div><div class="t">One write at a time</div><div class="d">prod apply, then deploy</div></div><div class="arrow">→</div>
+     <div class="step gate"><div class="n">verify</div><div class="t">Tests on prod</div><div class="d">post-deploy tests on prod</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="n">done</div><div class="t"><span class="chk">✓</span>Tag and notes</div><div class="d">release notes from PR titles</div></div></div></div>
+   <div class="fail"><span class="x">✕</span> tests fail on prod → roll back to any tag; databases are never rolled back</div>
+  </div>
+  <div class="legend"><span style="--c:var(--ai)">AI agent</span><span style="--c:var(--run)">automatic gate</span><span style="--c:#f0883e">person decides</span><span style="--c:var(--ok)">result</span></div>
+ </div></div></body></html>
