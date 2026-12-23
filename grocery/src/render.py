@@ -4,7 +4,7 @@
 
 The screenshots in assets/ come from the app's own script (scripts/screenshots.py in the private
 repository), with fictional sample data. mcp-claude-code.png is rendered here from mcp.html (texts from a real Claude
-Code run); grocery-turn.png is rendered from grocery-turn.mmd
+Code run); grocery-turn.png is rendered from grocery-turn.html
 (root README, "Diagram sources").
 """
 import pathlib

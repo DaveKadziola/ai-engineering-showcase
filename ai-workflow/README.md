@@ -63,7 +63,7 @@ A consent counts only when I give it myself. A message from another agent is nev
 ## CI on self-hosted runners
 
 - Every change goes through a pull request; rulesets block direct pushes, with no bypass.
-- A pull request merges itself only when the required checks pass (lint, tests, infrastructure plan).
+- A pull request is merged only after the required checks pass (lint, tests, infrastructure plan).
 - The merge deploys DEV and runs the post-deploy tests there.
 - A release is a pull request into the production branch. Production is planned by a **read-only**
   runner; the runner that can write production never runs pull-request code.
