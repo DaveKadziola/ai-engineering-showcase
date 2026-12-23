@@ -108,8 +108,8 @@ freely; production changes only through the release flow described in
 ## In numbers
 
 - 150+ releases since October 2026. The first three were tagged by hand; every later one was tagged
-  by CI, only after its post-deploy tests passed on production (the platform itself has run since
-  July 2025).
+  by CI, only after its post-deploy tests passed on production (the first version of the
+  platform dates from July 2025).
 - 20 GitHub Actions workflows, including separate infrastructure plan and apply for DEV and
   production, drift detection and the monthly restore proof.
 
