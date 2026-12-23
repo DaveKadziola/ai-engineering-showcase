@@ -18,7 +18,7 @@ network numbers, host names, ports, infrastructure versions, hardware models or 
 | --- | --- |
 | [`map/`](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/) | Interactive map: every box and arrow of the real architecture (more than a hundred of each), with generic names |
 | [`repo/structure.md`](repo/structure.md) | How the private repository is organised, folder by folder |
-| [`repo/workflows/`](repo/workflows/README.md) | All 18 workflows in outline: triggers, order, environments, gates |
+| [`repo/workflows/`](repo/workflows/README.md) | All 19 workflows in outline: triggers, order, environments, gates |
 | [`repo/samples/`](repo/samples) | Two small scripts from the pipeline: the plan risk classifier and the rollback check |
 
 ## Building blocks
@@ -105,9 +105,9 @@ freely; production changes only through the release flow described in
 
 ## In numbers
 
-- 140+ releases since October 2026, each tagged by CI only after its post-deploy tests passed on
+- 150+ releases since October 2026, each tagged by CI only after its post-deploy tests passed on
   production (the platform itself has run since July 2025).
-- 18 GitHub Actions workflows, including separate infrastructure plan and apply for DEV and
+- 19 GitHub Actions workflows, including separate infrastructure plan and apply for DEV and
   production, drift detection and the monthly restore proof.
 
-Diagram source: [`src/pipeline.mmd`](src/pipeline.mmd). Pictures for posts: [`media/`](media/captions.md).
+Diagram source: [`src/pipeline.html`](src/pipeline.html). Pictures for posts: [`media/`](media/captions.md).

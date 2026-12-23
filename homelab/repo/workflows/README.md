@@ -17,6 +17,7 @@ workflows.
 | [`restore-proof`](restore-proof.yml) | weekly trigger, runs on the first Saturday of the month; on request | Once a month proves that the backups can be restored. |
 | [`drift-check`](drift-check.yml) | weekly; on request | Finds changes made outside the repository. |
 | [`shared-rules-check`](shared-rules-check.yml) | weekly; on request | Keeps the agent rules small enough to be read in full. |
+| [`knowledge-site`](knowledge-site.yml) | push to integration; pull request; on request | Builds a searchable reader of all project notes and publishes it inside the network. |
 | [`ai-report`](ai-report.yml) | on request | A model summarises redacted logs and system state for the owner. |
 | [`production-read`](production-read.yml) | on request | Lets agents read production state without a login. |
 | [`production-steps`](production-steps.yml) | on request | Runs a reviewed list of writes after one approval of its exact text. |

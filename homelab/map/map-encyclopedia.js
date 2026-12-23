@@ -553,7 +553,7 @@ window.MAP_ENCYCLOPEDIA = {
   "sections": [
    [
     "What it does",
-    "Home automation. It also starts the scheduled AI reports."
+    "Home automation. It also starts the scheduled AI reports and the hourly knowledge site build."
    ]
   ],
   "docs": []
@@ -1078,6 +1078,16 @@ window.MAP_ENCYCLOPEDIA = {
   ],
   "docs": []
  },
+ "shared-rules-check": {
+  "name": "Shared rules check",
+  "sections": [
+   [
+    "What it does",
+    "Checks that the shared agent rules are up to date and small enough to be read in full."
+   ]
+  ],
+  "docs": []
+ },
  "restricted-backup-access": {
   "name": "Restricted backup access",
   "sections": [
@@ -1210,6 +1220,20 @@ window.MAP_ENCYCLOPEDIA = {
    [
     "What it does",
     "The home printer."
+   ]
+  ],
+  "docs": []
+ },
+ "knowledge-site": {
+  "name": "Knowledge site",
+  "sections": [
+   [
+    "What it does",
+    "Builds a searchable reader of all project notes and publishes it inside the network, behind the sign-on."
+   ],
+   [
+    "Why it is built this way",
+    "Notes stay in Git, and people still get one place to read and search them."
    ]
   ],
   "docs": []
