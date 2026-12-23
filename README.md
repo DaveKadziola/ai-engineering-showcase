@@ -66,12 +66,3 @@ needs no server and loads nothing from the internet.
 
 [LinkedIn](https://www.linkedin.com/in/dawidkadziola). A live demo of the voice assistant and the
 MCP connector is available on request.
-
-## Diagram sources
-
-Each diagram is a small HTML page in its folder's `src/`, styled by `diagrams/style.css` to match the
-profile banner. Render them all to PNG with [Playwright](https://playwright.dev):
-
-```sh
-node diagrams/render.js
-```
