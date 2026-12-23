@@ -52,16 +52,16 @@ window.MAP_ENCYCLOPEDIA = {
   ],
   "docs": []
  },
- "production-runner-workflows-that-write": {
-  "name": "Production runner - workflows that write to production run one at a time",
+ "production-runner-deployments-to-production": {
+  "name": "Production runner - deployments to production run one at a time",
   "sections": [
    [
     "What it does",
-    "Applies infrastructure and deploys applications to production. All production writes share one concurrency group."
+    "Applies infrastructure and deploys applications to production. They share one concurrency group; only the knowledge site is published outside it."
    ],
    [
     "Why it is built this way",
-    "Two deployments, or a deployment and a restore proof, can never overlap."
+    "Two app or infrastructure deployments, or a deployment and a restore proof, can never overlap."
    ]
   ],
   "docs": []
@@ -518,26 +518,6 @@ window.MAP_ENCYCLOPEDIA = {
   ],
   "docs": []
  },
- "vm-lab-windows": {
-  "name": "VM: lab, Windows",
-  "sections": [
-   [
-    "What it does",
-    "A throwaway Windows machine created from code."
-   ]
-  ],
-  "docs": []
- },
- "vm-lab-linux": {
-  "name": "VM: lab, Linux",
-  "sections": [
-   [
-    "What it does",
-    "A throwaway Linux machine created from code."
-   ]
-  ],
-  "docs": []
- },
  "ai-agent-workspace": {
   "name": "AI agent workspace",
   "sections": [
@@ -578,6 +558,16 @@ window.MAP_ENCYCLOPEDIA = {
    [
     "Why it is built this way",
     "Changing a model is a setting, and data-handling rules are enforced in one place."
+   ]
+  ],
+  "docs": []
+ },
+ "container-local-ai-model": {
+  "name": "Container: local AI model",
+  "sections": [
+   [
+    "What it does",
+    "Runs a local language model for one application."
    ]
   ],
   "docs": []
@@ -844,6 +834,26 @@ window.MAP_ENCYCLOPEDIA = {
    [
     "Why it is built this way",
     "The cheapest devices get the least trust."
+   ]
+  ],
+  "docs": []
+ },
+ "vm-lab-windows": {
+  "name": "VM: lab, Windows",
+  "sections": [
+   [
+    "What it does",
+    "A throwaway Windows machine created from code."
+   ]
+  ],
+  "docs": []
+ },
+ "vm-lab-linux": {
+  "name": "VM: lab, Linux",
+  "sections": [
+   [
+    "What it does",
+    "A throwaway Linux machine created from code."
    ]
   ],
   "docs": []
@@ -1399,7 +1409,7 @@ window.MAP_ENCYCLOPEDIA = {
   "sections": [
    [
     "What it does",
-    "A pull request into the integration branch. It merges itself when the required checks pass."
+    "A pull request into the integration branch. The agent that owns it merges it when the required checks pass, one at a time and never during a DEV run."
    ],
    [
     "Why it is built this way",

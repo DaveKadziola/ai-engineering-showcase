@@ -37,3 +37,9 @@ jobs:
     runner: dev
     steps:
     - write the result as a commit status
+  notify:
+    after: paths, deploy-dev, dev-status
+    only when: always
+    runner: dev
+    steps:
+    - comment on the pull requests that wait for DEV

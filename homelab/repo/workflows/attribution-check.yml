@@ -1,0 +1,12 @@
+name: Attribution check
+purpose: Keeps links to private agent sessions out of pull requests.
+starts:
+- pull request to integration
+one at a time with: itself
+jobs:
+  attribution:
+    runner: plan-only
+    environment: dev-plan
+    steps:
+    - fetch the shared rules
+    - check the description and the commits

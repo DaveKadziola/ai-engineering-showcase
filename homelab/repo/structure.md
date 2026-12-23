@@ -51,21 +51,21 @@ home-platform/
 | `terraform/environments/` | 3 | one variable file per hypervisor and environment |
 | `terraform/` | 8 | virtual machines, containers, networks and firewall of the hypervisors |
 | `ansible/environments/` | 2 | inventories of DEV and production |
-| `ansible/` | 15 | playbooks that configure the guests and deploy the apps, the same for DEV and production |
+| `ansible/` | 16 | playbooks that configure the guests and deploy the apps, the same for DEV and production |
 | `compose/` | 17 | Docker Compose stacks, one for the internal apps and one for the Grocery app |
 | `config/step-lists/` | 9 | reviewed templates of production step lists: check, backup and undo for every write |
 | `config/hypervisors/` | 8 | network and firewall of the hypervisors as files |
-| `config/` | 13 | one source of truth for services, monitors, accounts (names only), storage and edge rules |
+| `config/` | 14 | one source of truth for services, monitors, accounts (names only), storage and edge rules |
 | `smart-home/` | 9 | automations and add-ons of the smart-home hub, deployed like any other app |
 | `router/` | 2 | how the router is restored; its scripts are in utils/ |
-| `.github/workflows/` | 20 | the pipeline, outlined in repo/workflows/ |
+| `.github/workflows/` | 21 | the pipeline, outlined in repo/workflows/ |
 | `.github/` | 1 | pointer to the agent rules for one more tool |
 | `utils/backup/` | 30 | nightly backups, freshness checks, reports, restore proof |
 | `utils/bootstrap/` | 16 | creates app accounts and settings through their APIs, so nothing is clicked by hand |
 | `utils/control-panel/` | 6 | local control panel of the operator |
 | `utils/lab/` | 3 | throwaway test machines |
-| `utils/` | 184 | operational scripts: plan risk, rollback check, deploy scope, release notes, host updates, router rules |
-| `scripts/` | 1 | checks of the repository itself |
+| `utils/` | 187 | operational scripts: plan risk, rollback check, deploy scope, release notes, host updates, router rules |
+| `scripts/` | 2 | checks of the repository itself |
 | `tests/` | 15 | suites run after every deployment: smoke, configuration, infrastructure, network, storage, restore |
 | `knowledge/apps/` | 48 | one page per app: how it is built, what breaks, how to check it |
 | `knowledge/decisions/` | 11 | decision records with the reason and the rejected options |

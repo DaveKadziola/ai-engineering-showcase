@@ -46,9 +46,9 @@ The same pattern shows up at work and in my own projects:
 - Mainframe migration: preparing each migration iteration went from **1-3 days of manual,
   error-prone work to about 5 minutes**; conversion, data migration, tests and reports then run
   unattended.
-- Home platform: **150+ releases** since October 2026, each tagged by CI only after its post-deploy
-  tests passed on production (the platform has run since July 2025); 19 GitHub Actions workflows on
-  self-hosted runners.
+- Home platform: **150+ releases** since October 2026, all but the first three tagged by CI only
+  after the post-deploy tests passed on production (the platform has run since July 2025); 20 GitHub
+  Actions workflows on self-hosted runners.
 - Grocery: **$0.005 per assistant turn** and **18 of 18** spoken commands handled correctly in the
   release gate (synthetic speech); the assistant and the MCP server run on one shared action core.
 - Distill: **69 tagged releases** in two months, UI in Polish, English and German.

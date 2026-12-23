@@ -8,6 +8,7 @@ workflows.
 | --- | --- | --- |
 | [`validate`](validate.yml) | push to integration; pull request to integration, main, release/** | Cheap checks on every pull request. Required for the merge. |
 | [`infra-plan-dev`](infra-plan-dev.yml) | pull request to integration, release/**; on request | Shows what a pull request would change on DEV. Required for the merge; skipped when no infrastructure changed. |
+| [`attribution-check`](attribution-check.yml) | pull request to integration | Keeps links to private agent sessions out of pull requests. |
 | [`infra-apply-dev`](infra-apply-dev.yml) | push to integration; on request | Runs after every merge into the integration branch. |
 | [`apps-deploy-dev`](apps-deploy-dev.yml) | after Infrastructure apply, DEV; on request | Deploys what changed with the production playbooks and records the result on the commit. A release needs that status. |
 | [`tests-dev`](tests-dev.yml) | push to integration; on request | Runs the suites when only the tests changed. |

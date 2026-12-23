@@ -29,7 +29,7 @@ h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
 <section class="card wide" id="map-1200x627" style="flex-direction:row;gap:36px;align-items:center;padding:36px 40px 36px 48px">
 <div style="flex:1"><div class="kick">Home platform as code</div>
 <h1>My whole home platform on one clickable map</h1>
-<div class="sub">Two hypervisors, 19 CI/CD workflows, DEV and production.</div>
+<div class="sub">Two hypervisors, 20 CI/CD workflows, DEV and production.</div>
 <div class="sub">Generic names, real architecture.</div></div>
 <img class="map" src="tmp-overview.png" style="width:700px;height:460px">
 </section>
@@ -38,7 +38,7 @@ h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
 <div class="kick">CI/CD at home, with production rules</div>
 <h1>A release has to prove itself on DEV first</h1>
 <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:52px">
-<div class="pb"><b>Pull request</b><span>lint, secret scan, plan; merges itself when green</span></div>
+<div class="pb"><b>Pull request</b><span>lint, secret scan, plan; merges only when green</span></div>
 <div class="pb"><b>DEV</b><span>apply, deploy, test; the result lands on the commit</span></div>
 <div class="pb g"><b>Release PR</b><span>blocked without the DEV result; I consent</span></div>
 <div class="pb g"><b>Risk gate</b><span>a plan that deletes or replaces anything stops</span></div>
@@ -53,12 +53,12 @@ h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
 <h1 style="font-size:56px">From a branch to production in seven steps</h1>
 <img class="map" src="tmp-release.png" style="width:936px;height:330px;margin-top:22px">
 <div class="steps" style="gap:8px;margin-top:20px;--p:8px">
-<div class="step"><i>1</i><div><b>Pull request</b><span>Validation and a read-only plan. Green merges itself.</span></div></div>
+<div class="step"><i>1</i><div><b>Pull request</b><span>Validation and a read-only plan. Only green merges.</span></div></div>
 <div class="step"><i>2</i><div><b>DEV deploy and tests</b><span>Same playbooks as production.</span></div></div>
 <div class="step human"><i>3</i><div><b>Release pull request</b><span>Needs the DEV result of the same commit.</span></div></div>
 <div class="step gate"><i>4</i><div><b>Risk gate</b><span>Deletes, replacements and VM changes stop here.</span></div></div>
 <div class="step"><i>5</i><div><b>Apply</b><span>Only the exact plan that was judged.</span></div></div>
-<div class="step"><i>6</i><div><b>Deploy what changed</b><span>One production write at a time.</span></div></div>
+<div class="step"><i>6</i><div><b>Deploy what changed</b><span>One production deployment at a time.</span></div></div>
 <div class="step ok"><i>7</i><div><b>Test, then tag</b><span>A tag means it ran and passed on production.</span></div></div>
 </div>
 </section>
@@ -98,7 +98,7 @@ h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
 <div><code>ansible/</code><span>one set of playbooks, DEV and production</span></div>
 <div><code>compose/</code><span>the apps as Docker Compose stacks</span></div>
 <div><code>config/</code><span>one source of truth for services and monitors</span></div>
-<div><code>.github/</code><span>19 workflows: plan, gate, deploy, prove</span></div>
+<div><code>.github/</code><span>20 workflows: plan, gate, deploy, prove</span></div>
 <div><code>tests/</code><span>run after every deployment, on production too</span></div>
 <div><code>utils/</code><span>risk classifier, rollback check, backups</span></div>
 <div><code>knowledge/</code><span>runbooks, decisions, lessons learned</span></div>
