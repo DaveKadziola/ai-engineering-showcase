@@ -51,7 +51,7 @@ The same pattern shows up at work and in my own projects:
   self-hosted runners.
 - Grocery: **$0.005 per assistant turn** and **18 of 18** spoken commands handled correctly in the
   release gate (synthetic speech); the assistant and the MCP server run on one shared action core.
-- Distill: **64 tagged releases** in under two months, UI in Polish, English and German.
+- Distill: **69 tagged releases** in two months, UI in Polish, English and German.
 
 Most of the code in my projects is written by AI agents under my direction. My part is the
 architecture, the rules the agents work by, the integration and getting it safely to production.

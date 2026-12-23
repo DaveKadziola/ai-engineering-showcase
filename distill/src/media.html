@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Distill: pictures for posts</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;color:#14202e;background:#ddd}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,#ffffff,#e8f0fa);margin-bottom:30px;display:flex;flex-direction:column}
+.wide{width:1200px;height:627px;padding:44px 52px}
+.tall{width:1080px;height:1350px;padding:72px 72px 60px}
+.kick{font-weight:600;font-size:22px;color:#1d4f9a;margin-bottom:12px}
+.tall .kick{font-size:26px}
+h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
+.tall h1{font-size:62px}
+.sub{font-size:23px;line-height:1.42;color:#4a5566;margin-top:14px}
+.tall .sub{font-size:29px;margin-top:20px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:20px;color:#5b666c}
+.tall .foot{font-size:22px}
+.shot{border:1px solid #cfd8e3;border-radius:18px;background:#fff;box-shadow:0 10px 30px #1b24301f;display:block;object-fit:cover;object-position:top left}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.num{background:#fff;border:1px solid #cfdcef;border-top:6px solid #1d4f9a;border-radius:12px;padding:18px 18px}
+.num b{display:block;font-size:40px;letter-spacing:-.02em}
+.num span{display:block;font-size:19px;line-height:1.35;color:#4a5566;margin-top:6px}
+</style></head><body>
+
+<section class="card wide" id="collection-1200x627" style="flex-direction:row;gap:34px;align-items:center;padding:30px 0 30px 52px">
+<div style="flex:0 0 400px"><div class="kick">Distill, a self-hosted knowledge base</div>
+<h1>Videos, articles and screenshots in one searchable collection</h1>
+<div class="sub">Filters, a topic map, a meaning map and search by meaning, over everything you saved.</div>
+<div class="sub" style="font-size:18px">Sample content: NASA (public domain), Wikipedia (CC BY-SA 4.0).</div></div>
+<img class="shot" src="../assets/collection-desktop.png" style="width:740px;height:520px;border-radius:16px 0 0 16px">
+</section>
+
+<section class="card wide" id="ask-1200x627" style="flex-direction:row;gap:34px;align-items:center;padding:30px 0 30px 52px">
+<div style="flex:0 0 400px"><div class="kick">Ask your own collection</div>
+<h1>Answers from your sources, every point cited</h1>
+<div class="sub">Hybrid search over the collection, numbered citations that open the item, follow-up questions.</div>
+<div class="sub" style="font-size:18px">Real answer, demo workspace. Sample content: NASA, Wikipedia (CC BY-SA 4.0).</div></div>
+<img class="shot" src="../assets/ask-desktop.png" style="width:740px;height:520px;border-radius:16px 0 0 16px">
+</section>
+
+<section class="card wide" id="costs-1200x627">
+<div class="kick">AI cost as a product feature</div>
+<h1>Every paid call costed, per feature and model</h1>
+<div class="nums">
+<div class="num"><b>$1.85</b><span>all AI work in the demo workspace: 8 items summarized, fact checks, questions and a compendium</span></div>
+<div class="num"><b>$0.32</b><span>one fact check: claims extracted and checked with web search</span></div>
+<div class="num"><b>$0.34</b><span>a compendium of three sources, price shown before it runs</span></div>
+</div>
+<div class="sub" style="margin-top:24px">Daily limits per workspace pause paid work, never free work. The model of each task, and a backup model, is a setting.</div>
+<div class="foot"><span>Figures from the demo workspace's statistics page, December 2026</span></div>
+</section>
+
+<section class="card tall" id="phones-1080x1350">
+<div class="kick">Distill on a phone</div>
+<h1>Save it, read the short version, ask about it</h1>
+<div class="sub">A 30-minute talk becomes a summary with details on demand; questions are answered from the whole collection.</div>
+<div style="display:flex;gap:40px;margin-top:44px;justify-content:center">
+<img class="shot" src="../assets/note-phone.png" style="width:420px;height:830px">
+<img class="shot" src="../assets/ask-phone.png" style="width:420px;height:830px">
+</div>
+<div class="foot"><span>Web app, installable, and an Android app</span><span>Sample content: NASA, Wikipedia (CC BY-SA)</span></div>
+</section>
+
+<section class="card tall" id="maps-1080x1350">
+<div class="kick">See what you collected</div>
+<h1>A topic map and a meaning map</h1>
+<div class="sub">Topics are picked by the model and changeable by hand; the meaning map places items by similar content.</div>
+<div style="display:flex;flex-direction:column;gap:26px;margin-top:40px;align-items:center">
+<img class="shot" src="../assets/topic-map-desktop.png" style="width:936px;height:420px;object-position:60% 30%">
+<img class="shot" src="../assets/meaning-map-desktop.png" style="width:936px;height:450px;object-position:60% 10%">
+</div>
+<div class="foot"><span>Embeddings from a zero-retention provider</span><span>Sample content: NASA, Wikipedia (CC BY-SA)</span></div>
+</section>
+
+<section class="card tall" id="compendium-1080x1350">
+<div class="kick">Condense, then check</div>
+<h1>A cited compendium and a fact check</h1>
+<div class="sub">Chosen items condensed into entries where every sentence points to its source; any claim checked against the web.</div>
+<div style="display:flex;gap:30px;margin-top:44px;justify-content:center">
+<img class="shot" src="../assets/compendium-phone.png" style="width:420px;height:840px">
+<img class="shot" src="../assets/factcheck-phone.png" style="width:420px;height:580px">
+</div>
+<div class="foot"><span>Real model output, demo workspace</span><span>Sample content: NASA, Wikipedia (CC BY-SA)</span></div>
+</section>
+
+</body></html>
