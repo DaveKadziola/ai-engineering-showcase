@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Grocery: pictures for posts</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;color:#14202e;background:#ddd}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,#ffffff,#eaf4ef);margin-bottom:30px;display:flex;flex-direction:column}
+.wide{width:1200px;height:627px;padding:44px 52px}
+.tall{width:1080px;height:1350px;padding:72px 72px 60px}
+.kick{font-weight:600;font-size:22px;color:#047857;margin-bottom:12px}
+.tall .kick{font-size:26px}
+h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
+.tall h1{font-size:62px}
+.sub{font-size:23px;line-height:1.42;color:#4a5566;margin-top:14px}
+.tall .sub{font-size:29px;margin-top:20px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:20px;color:#5b666c}
+.tall .foot{font-size:24px}
+.shot{border:1px solid #cfd8e3;border-radius:22px;background:#fff;box-shadow:0 10px 30px #1b24301f;display:block}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.num{background:#fff;border:1px solid #cfe3d8;border-top:6px solid #047857;border-radius:12px;padding:20px 18px}
+.num b{display:block;font-size:44px;letter-spacing:-.02em}
+.num span{display:block;font-size:19px;line-height:1.35;color:#4a5566;margin-top:6px}
+</style></head><body>
+
+<section class="card wide" id="sync-1200x627" style="flex-direction:row;gap:30px;align-items:center;padding:30px 40px 30px 52px">
+<div style="flex:1"><div class="kick">Grocery, a self-hosted household app</div>
+<h1>One tap on one phone, on every screen a moment later</h1>
+<div class="sub">Shared boards with roles, live sync, offline changes that send themselves when the signal is back.</div>
+<div class="sub" style="font-size:20px">Fictional sample data.</div></div>
+<img class="shot" src="../assets/sync-phones.png" style="height:560px;border-radius:16px">
+</section>
+
+<section class="card wide" id="numbers-1200x627">
+<div class="kick">Voice assistant and MCP server in a real app</div>
+<h1>Measured on every release, not guessed</h1>
+<div class="nums">
+<div class="num"><b>$0.005</b><span>AI cost per assistant turn</span></div>
+<div class="num"><b>18 / 18</b><span>spoken commands with the right tools and arguments</span></div>
+<div class="num"><b>2.8 s</b><span>mean model latency per turn</span></div>
+<div class="num"><b>45 / 45</b><span>dictated items found in Polish, English and German</span></div>
+</div>
+<div class="sub" style="margin-top:28px">The release gate runs fixed spoken cases through the real model; a release that breaks the assistant cannot ship.</div>
+<div class="foot"><span>Release gate of version 3.0.0, synthetic speech</span></div>
+</section>
+
+<section class="card tall" id="lists-1080x1350">
+<div class="kick">Grocery, a self-hosted household app</div>
+<h1>One household, three shared lists</h1>
+<div class="sub">Groceries with a route through the store, a packing list, chores that come back every week.</div>
+<div style="display:flex;gap:24px;margin-top:44px;justify-content:center">
+<img class="shot" src="../assets/boards-phone.png" style="width:294px">
+<img class="shot" src="../assets/trip-phone.png" style="width:294px">
+<img class="shot" src="../assets/chores-phone.png" style="width:294px">
+</div>
+<div class="foot"><span>Web, installable PWA and native Android</span><span>Fictional sample data</span></div>
+</section>
+
+<section class="card tall" id="store-1080x1350">
+<div class="kick">Grocery, in the shop</div>
+<h1>The list follows your walk through the store</h1>
+<div class="sub">Zones in walking order, a microphone beside "Add", and it keeps working with no signal.</div>
+<div style="display:flex;gap:28px;margin-top:44px;justify-content:center">
+<img class="shot" src="../assets/route-phone.png" style="width:370px">
+<img class="shot" src="../assets/add-sheet-phone.png" style="width:370px">
+</div>
+<div class="foot"><span>Fictional sample data</span></div>
+</section>
+<section class="card tall" id="assistant-1080x1350">
+<div class="kick">Grocery, voice assistant</div>
+<h1>Say it, see it done, take it back</h1>
+<div class="sub">One spoken sentence, one model call. Deleting waits for a yes; one tap undoes the whole turn.</div>
+<div style="display:flex;gap:24px;margin-top:44px;justify-content:center">
+<img class="shot" src="../assets/assistant-answer-phone.png" style="width:294px">
+<img class="shot" src="../assets/assistant-confirm-phone.png" style="width:294px">
+<img class="shot" src="../assets/assistant-undo-phone.png" style="width:294px">
+</div>
+<div class="foot"><span>Real model answers, test instance</span><span>Fictional sample data</span></div>
+</section>
+
+<section class="card wide" id="mcp-1200x627" style="flex-direction:row;gap:30px;align-items:center;padding:30px 40px 30px 52px">
+<div style="flex:1"><div class="kick">Grocery, MCP server</div>
+<h1>Claude changes the same lists, through the same rules</h1>
+<div class="sub">The voice assistant and the MCP server share one action core: permissions, undo and a yes before anything is deleted.</div></div>
+<img class="shot" src="../assets/mcp-claude-code.png" style="width:640px;border-radius:14px">
+</section>
+
+<section class="card tall" id="android-1080x1350">
+<div class="kick">Grocery, Android app</div>
+<h1>The list on the home screen</h1>
+<div class="sub">A native app with a widget, quick tiles and reminders that work offline, without Google services.</div>
+<div style="display:flex;gap:28px;margin-top:44px;justify-content:center">
+<img class="shot" src="../assets/android-widget.png" style="width:380px;align-self:flex-start">
+<img class="shot" src="../assets/android-board.png" style="width:380px">
+</div>
+<div class="foot"><span>Fictional sample data</span></div>
+</section>
+</body></html>

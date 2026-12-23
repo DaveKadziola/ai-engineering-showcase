@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Grocery over MCP in Claude Code</title>
+<!-- Texts copied verbatim from a real Claude Code run (claude -p, stream-json) against a test
+     instance with fictional data; the tool calls are the ones Claude made. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;background:#f1f5f9;color:#14202e}
+#chat{width:1280px;padding:36px 48px;display:grid;gap:16px}
+.you{justify-self:end;max-width:760px;background:#0f172a;color:#fff;border-radius:18px 18px 4px 18px;padding:16px 22px;font-size:21px;line-height:1.4}
+.tool{font:500 17px ui-monospace,"DejaVu Sans Mono",Menlo,monospace;color:#047857;background:#ecfdf5;border:1px solid #b7e4cf;border-radius:10px;padding:10px 16px;max-width:1000px}
+.tool span{color:#4a5566}
+.claude{max-width:1000px;background:#fff;border:1px solid #d5dde7;border-radius:18px 18px 18px 4px;padding:18px 24px;font-size:20px;line-height:1.45}
+.claude ul{margin:6px 0 0 24px}
+.label{font-size:15px;font-weight:600;color:#5b666c;letter-spacing:.02em;text-transform:uppercase}
+</style></head><body>
+<div id="chat">
+<div class="label">Claude Code, with EasyToDo connected over MCP</div>
+<div class="you">Tom says we're out of oat milk and coffee beans - add them to Weekly groceries, and tick off the bananas.</div>
+<div class="tool">easytodo · list_boards <span>→ Home, Weekend in the mountains, Weekly groceries</span></div>
+<div class="tool">easytodo · get_board <span>"Weekly groceries" → categories and open items</span></div>
+<div class="tool">easytodo · add_items <span>Oat milk → Dairy, Coffee beans → Coffee &amp; Tea</span></div>
+<div class="tool">easytodo · set_done <span>Bananas → done</span></div>
+<div class="claude">I've updated Weekly groceries:
+<ul><li><b>Added:</b> Oat milk under Dairy and Coffee beans under Coffee &amp; Tea. Neither was on the list yet.</li>
+<li><b>Ticked off:</b> Bananas.</li></ul></div>
+<div class="label" style="text-transform:none;font-weight:500">Every change has an action id that the undo tool can take back; fictional sample data.</div>
+</div>
+</body></html>
