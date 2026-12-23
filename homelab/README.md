@@ -18,7 +18,7 @@ network numbers, host names, ports, infrastructure versions, hardware models or 
 | --- | --- |
 | [`map/`](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/) | Interactive map: every box and arrow of the real architecture (more than a hundred of each), with generic names |
 | [`repo/structure.md`](repo/structure.md) | How the private repository is organised, folder by folder |
-| [`repo/workflows/`](repo/workflows/README.md) | All 19 workflows in outline: triggers, order, environments, gates |
+| [`repo/workflows/`](repo/workflows/README.md) | All 20 workflows in outline: triggers, order, environments, gates |
 | [`repo/samples/`](repo/samples) | Two small scripts from the pipeline: the plan risk classifier and the rollback check |
 
 ## Building blocks
@@ -43,14 +43,16 @@ network numbers, host names, ports, infrastructure versions, hardware models or 
 
 [![From a feature branch to a tested production release](assets/pipeline.png)](repo/workflows/README.md)
 
-- **A pull request merges itself** when validation and the DEV plan are green. DEV is applied,
-  deployed and tested right after.
+- **A pull request merges only when validation and the DEV plan are green.** The agent that owns it
+  merges it, one at a time and never during a DEV run. DEV is applied, deployed and tested right after.
 - **A release needs proof from DEV**: the release pull request cannot merge without a green DEV
   deployment of the same commit.
 - **Every production plan is classified.** A delete, a replacement or any change to a virtual
   machine is risky, and so is every resource type the script does not know. A risky plan stops at a
   gate, and what is applied must have the same digest as what was judged.
-- **Production writes never overlap.** Deployments, applies, approved step lists and the restore proof share one queue.
+- **Production deployments never overlap.** App deployments, infrastructure applies, approved step
+  lists and the restore proof share one queue. Only the knowledge site, a read-only copy of the
+  notes, is published outside it.
 - **A tag means "tested on production"**, not "merged".
 
 ![The release flow on the interactive map](assets/map-release.png)
@@ -105,9 +107,10 @@ freely; production changes only through the release flow described in
 
 ## In numbers
 
-- 150+ releases since October 2026, each tagged by CI only after its post-deploy tests passed on
-  production (the platform itself has run since July 2025).
-- 19 GitHub Actions workflows, including separate infrastructure plan and apply for DEV and
+- 150+ releases since October 2026. The first three were tagged by hand; every later one was tagged
+  by CI, only after its post-deploy tests passed on production (the platform itself has run since
+  July 2025).
+- 20 GitHub Actions workflows, including separate infrastructure plan and apply for DEV and
   production, drift detection and the monthly restore proof.
 
 Diagram source: [`src/pipeline.html`](src/pipeline.html). Pictures for posts: [`media/`](media/captions.md).

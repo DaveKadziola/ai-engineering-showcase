@@ -11,7 +11,7 @@
      <div class="step"><div class="n">source</div><div class="t">Feature branch</div><div class="d">one change, one owner</div></div><div class="arrow">→</div>
      <div class="step gate"><div class="n">check</div><div class="t">Validate</div><div class="d">lint, render, secret scan, script self-tests</div></div><div class="arrow">+</div>
      <div class="step gate"><div class="n">check</div><div class="t">Infrastructure plan, DEV</div><div class="d">read-only credential</div></div></div></div>
-   <div class="down">↓ auto-merge when green</div>
+   <div class="down">↓ merge when green, one at a time</div>
    <div class="lane"><div class="who"><b>DEV</b>automatic after the merge</div>
     <div class="row">
      <div class="step ok"><div class="t"><span class="chk">✓</span>Infrastructure apply</div></div><div class="arrow">→</div>
@@ -25,7 +25,7 @@
      <div class="step gate"><div class="n">check</div><div class="t">Infrastructure plan, production</div><div class="d">read-only credential</div></div><div class="arrow">→</div>
      <div class="step human"><div class="n">person</div><div class="t">Owner consents</div></div></div></div>
    <div class="down">↓ started by hand</div>
-   <div class="lane"><div class="who"><b>Prod infrastructure</b>one write at a time</div>
+   <div class="lane"><div class="who"><b>Prod infrastructure</b>one run at a time</div>
     <div class="row">
      <div class="step"><div class="t">Plan again</div><div class="d">and classify it with a script</div></div><div class="arrow">→</div>
      <div class="step gate" style="flex:.9"><div class="n">gate</div><div class="t">Risky?</div><div class="d">delete, replace, any VM change, unknown type</div></div><div class="arrow">→</div>
