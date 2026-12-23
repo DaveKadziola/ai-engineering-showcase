@@ -25,7 +25,7 @@ Each project has its own folder with a README, diagrams and screenshots.
 | [`modernization/`](modernization/README.md) | Mainframe modernization: end-to-end migration automation (COBOL to Java, DB2/IDMS to PostgreSQL), resumable runs and AI agents in a migration team, without client details |
 | [`ai-workflow/`](ai-workflow/README.md) | How I work with AI agents: a shared knowledge base with rules, roles and skills, a coordinator with parallel threads, independent reviewer agents, DEV vs production, release gates, AI cost control |
 | [`homelab/`](homelab/README.md) | Home platform architecture with an interactive map, the repository structure and all workflows in outline: infrastructure as code, release gates, backups with a monthly restore proof |
-| [`grocery/`](grocery/README.md) | Case study: a voice assistant and an MCP server in a real app, about a third of a cent per assistant turn, measured on every release |
+| [`grocery/`](grocery/README.md) | Case study: a voice assistant and an MCP server in a real app, about half a cent per assistant turn, measured on every release |
 | [`distill/`](distill/README.md) | Long videos and articles into notes with citations: knowledge base, fact-checks, MCP server, cost register |
 
 [![How a change travels from an AI agent's branch to production](ai-workflow/agent-workflow.png)](ai-workflow/README.md)
@@ -49,7 +49,7 @@ The same pattern shows up at work and in my own projects:
 - Home platform: **150+ releases** since October 2026, each tagged by CI only after its post-deploy
   tests passed on production (the platform has run since July 2025); 19 GitHub Actions workflows on
   self-hosted runners.
-- Grocery: **$0.0036 per assistant turn** and **18 of 18** spoken commands handled correctly in the
+- Grocery: **$0.005 per assistant turn** and **18 of 18** spoken commands handled correctly in the
   release gate (synthetic speech); the assistant and the MCP server run on one shared action core.
 - Distill: **64 tagged releases** in under two months, UI in Polish, English and German.
 
