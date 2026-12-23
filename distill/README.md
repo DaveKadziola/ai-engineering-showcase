@@ -1,4 +1,4 @@
-# 4. Distill: long videos and articles into notes with citations
+# Distill: long videos and articles into notes with citations
 
 **Distill** turns a link to a video, a post or an article into structured notes, and keeps everything
 in a searchable knowledge base that answers with citations. I use it daily, for example to turn
@@ -49,6 +49,8 @@ Pictures for posts: [`media/`](media/captions.md).
 - **Export** to a personal notes app; UI in Polish, English and German; an Android app.
 
 ## Deterministic where it can be, AI only where it must be
+
+![From a long recording to notes you can check](assets/distill-pipeline.png)
 
 Scripts do the repeatable work: download, audio extraction, keyframes, OCR and transcript chunking
 on a fixed clock. The model only reads the transcript, the OCR text and the keyframes and returns

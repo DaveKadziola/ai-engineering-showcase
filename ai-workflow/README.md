@@ -1,4 +1,4 @@
-# 1. How I work with AI agents
+# How I work with AI agents
 
 AI coding agents write most of the code in my projects. They are fast, tireless and sometimes
 confidently wrong, so the question is not "can an agent write this?" but "how do I make sure that

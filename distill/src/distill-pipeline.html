@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../diagrams/style.css"></head><body>
+<div class="card">
+ <div class="bar"><span class="dot"></span><b>distill.yml</b> · a link in, cited notes out · scripts first, AI only where it must be</div>
+ <div class="body">
+  <h2>From a long recording to notes you can check</h2>
+  <div class="sub">Scripts do the repeatable work. The model only reads and returns JSON, and nothing is shown until it passes the checks.</div>
+  <div class="sec">
+   <div class="stat"><span class="cap">Recordings up to</span><span class="new">5 h</span><span class="cap">into minute-by-minute notes, every claim tied to the transcript</span></div>
+   <div class="lane"><div class="who"><b>Ingest</b>deterministic</div>
+    <div class="row">
+     <div class="step"><div class="n">01</div><div class="t">A link or a followed channel</div><div class="d">YouTube and 21 other services; nothing runs until approved</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="n">02</div><div class="t"><span class="chk">✓</span>Download and extract</div><div class="d">audio, keyframes, OCR of the frames</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="n">03</div><div class="t"><span class="chk">✓</span>Transcript in chunks</div><div class="d">on a fixed clock, so every chunk has an address</div></div></div></div>
+   <div class="down">↓</div>
+   <div class="lane"><div class="who"><b>Summarise</b>one bounded AI step</div>
+    <div class="row">
+     <div class="step ai"><div class="n">model</div><div class="t">Reads, returns JSON</div><div class="d">transcript, OCR text and keyframes in; temperature 0, fixed seed</div></div><div class="arrow">→</div>
+     <div class="step gate"><div class="n">gate</div><div class="t">Validated before rendering</div><div class="d">schema, language, timestamps, coverage, chunk references, quotes found in the transcript</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="n">note</div><div class="t"><span class="chk">✓</span>Note and knowledge base</div><div class="d">PostgreSQL with pgvector; export to a notes app</div></div></div></div>
+   <div class="fail"><span class="x" style="color:var(--acc)">↺</span> every stage records a fingerprint and skips itself when its inputs did not change</div>
+   <div class="down">↓</div>
+   <div class="lane"><div class="who"><b>Use</b>with citations</div>
+    <div class="row">
+     <div class="step ai"><div class="t">Ask</div><div class="d">answers with numbered citations to the source</div></div><div class="arrow">·</div>
+     <div class="step ai"><div class="t">Fact-check</div><div class="d">claims of any link, confirmed or contradicted</div></div><div class="arrow">·</div>
+     <div class="step ai"><div class="t">Compendium</div><div class="d">a series of recordings in one cited document</div></div><div class="arrow">·</div>
+     <div class="step"><div class="t">MCP and a Claude Code plugin</div><div class="d">AI clients search the same knowledge base</div></div></div></div>
+  </div>
+  <div class="sec">
+   <div class="lab">AI cost as a product feature <i></i> zero-retention providers</div>
+   <div class="row">
+    <div class="step"><div class="t">Every paid call costed</div><div class="d">per feature and per item, shown to admins</div></div><div class="arrow">→</div>
+    <div class="step gate"><div class="t">Daily ceilings</div><div class="d">per workspace and for the app; then only free jobs run</div></div><div class="arrow">→</div>
+    <div class="step"><div class="t">Model is a setting</div><div class="d">per task, with a backup model; compare on the same item</div></div><div class="arrow">→</div>
+    <div class="step human"><div class="n">person</div><div class="t">Prompt changes approved</div><div class="d">a judge model scores drafts; a person decides</div></div>
+   </div>
+  </div>
+  <div class="legend"><span style="--c:var(--ok)">script, deterministic</span><span style="--c:var(--ai)">AI</span><span style="--c:var(--run)">gate</span><span style="--c:#f0883e">person decides</span></div>
+ </div></div></body></html>

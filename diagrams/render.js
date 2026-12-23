@@ -8,6 +8,7 @@ const jobs = [
   ['grocery/src/grocery-turn.html', 'grocery/assets/grocery-turn.png'],
   ['modernization/src/modernization.html', 'modernization/modernization.png'],
   ['homelab/src/pipeline.html', 'homelab/assets/pipeline.png'],
+  ['distill/src/distill-pipeline.html', 'distill/assets/distill-pipeline.png'],
 ];
 (async () => {
   const browser = await chromium.launch();

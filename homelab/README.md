@@ -1,4 +1,4 @@
-# 2. Home platform architecture
+# Home platform architecture
 
 My home runs on a small production platform managed entirely as code. It hosts the services my
 household uses every day and my own AI products. I treat it as a training ground for the practices

@@ -1,4 +1,4 @@
-# 3. Case study: a voice assistant and an MCP server in a real app
+# Case study: a voice assistant and an MCP server in a real app
 
 **Grocery** is a shared shopping and to-do list app (web, installable PWA and native Android) in
 daily use on my self-hosted production. In about seven weeks I rebuilt it and added an AI layer:
