@@ -1,7 +1,7 @@
 """Render assets/ and media/ from the interactive map and src/media.html.
 
   python homelab/src/render.py          # assets/: dark map screenshots
-  python homelab/src/render.py media    # also media/ (LinkedIn cards)
+  python homelab/src/render.py media    # also media/ (LinkedIn cards, light map)
   (needs playwright with Chromium and pillow)
 
 pipeline.png is rendered from pipeline.html by diagrams/render.js (root README, "Diagram sources").
@@ -13,15 +13,15 @@ from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-MAP = (ROOT / "map/index.html").as_uri() + "?theme=dark"
+MAP = (ROOT / "map/index.html").as_uri() + "?theme="
 MEDIA = "media" in sys.argv[1:]
 FLOWS = {"release": "Release to production", "backup": "Backup"}
 MAP_ONLY = ".top,aside,.ctrl,.mini,#runb{display:none!important} main{grid-template-columns:1fr!important}"
 
 
-def open_map(browser, flow=None, map_only=False, **context):
+def open_map(browser, flow=None, map_only=False, theme="dark", **context):
     page = browser.new_context(**context).new_page()
-    page.goto(MAP)
+    page.goto(MAP + theme)
     if map_only:
         page.add_style_tag(content=MAP_ONLY)
         page.evaluate("() => { __cy.resize(); __cy.fit(undefined, 14); }")
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     if MEDIA:
         made = []
         for name, flow, w, h in (("overview", None, 700, 460), ("release", "release", 936, 330), ("backup", "backup", 936, 400)):
-            page = open_map(browser, flow, map_only=True, viewport={"width": w, "height": h}, device_scale_factor=2)
+            page = open_map(browser, flow, map_only=True, theme="light", viewport={"width": w, "height": h}, device_scale_factor=2)
             made.append(HERE / f"tmp-{name}.png")
             page.screenshot(path=made[-1])
         page = browser.new_page(viewport={"width": 1200, "height": 1400})

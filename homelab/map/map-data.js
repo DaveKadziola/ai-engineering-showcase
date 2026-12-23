@@ -715,7 +715,7 @@ window.MAP_DATA = {
    "id": "firewall-between-networks",
    "within": "firewall-router-gateway-of-every",
    "title": "Firewall between networks",
-   "text": "Firewall between networks\nadmin devices reach admin pages; IoT, DEV and\nthe Grocery network start nothing inward",
+   "text": "Firewall between networks\nadmin devices reach admin pages; IoT and DEV start nothing inward,\nthe Grocery network only calls the smart-home hub",
    "table": false,
    "html": "",
    "fill": "#ffffff",
@@ -1201,7 +1201,7 @@ window.MAP_DATA = {
    "id": "apps-without-a-login-of",
    "within": "vm-internal-applications",
    "title": "Apps without a login of their own",
-   "text": "Apps without a login of their own\nthe sign-on stands in front of them\nbudget, tools, log viewer",
+   "text": "Apps without a login of their own\nthe sign-on stands in front of them\nbudget, tools, log viewer, notes, this map",
    "table": false,
    "html": "",
    "fill": "#ffffff",
@@ -1604,6 +1604,24 @@ window.MAP_DATA = {
    "stroke": "#157a83"
   },
   {
+   "x": 630.0,
+   "y": 407.5,
+   "w": 420,
+   "h": 85,
+   "fs": 14.0,
+   "dashed": false,
+   "container": false,
+   "z": 0,
+   "id": "shared-rules-check",
+   "within": "read-only-plan-runner-runs",
+   "title": "Shared rules check",
+   "text": "Shared rules check\nweekly",
+   "table": false,
+   "html": "",
+   "fill": "#ffffff",
+   "stroke": "#2563b0"
+  },
+  {
    "x": 4349.0,
    "y": 2315.0,
    "w": 390,
@@ -1818,6 +1836,24 @@ window.MAP_DATA = {
    "html": "",
    "fill": "#ffffff",
    "stroke": "#7a5a4e"
+  },
+  {
+   "x": 2042.0,
+   "y": 407.5,
+   "w": 340,
+   "h": 85,
+   "fs": 14.0,
+   "dashed": false,
+   "container": false,
+   "z": 0,
+   "id": "knowledge-site",
+   "within": "read-only-plan-runner-runs",
+   "title": "Knowledge site",
+   "text": "Knowledge site\nrebuilt every hour from\nthe project repositories",
+   "table": false,
+   "html": "",
+   "fill": "#ffffff",
+   "stroke": "#2563b0"
   },
   {
    "x": 3122.0,
@@ -2711,6 +2747,35 @@ window.MAP_DATA = {
    "source": "reverse-proxy",
    "target": "grocery-app",
    "label": "proxy to the Grocery app (home and VPN)",
+   "color": "#c2570c"
+  },
+  {
+   "id": "e103",
+   "pts": [
+    [
+     4544,
+     2108
+    ],
+    [
+     4616,
+     2108
+    ],
+    [
+     4616,
+     3481
+    ],
+    [
+     5022,
+     3481
+    ]
+   ],
+   "kind": "L_net",
+   "dashed": false,
+   "start": false,
+   "end": true,
+   "source": "grocery-app",
+   "target": "smart-home-hub",
+   "label": "events of the Grocery app",
    "color": "#c2570c"
   },
   {
@@ -4317,7 +4382,7 @@ window.MAP_DATA = {
    "end": true,
    "source": "smart-home-hub",
    "target": "github",
-   "label": "starts the AI report",
+   "label": "starts the AI report and the knowledge site",
    "color": "#c03535"
   },
   {
@@ -5478,6 +5543,17 @@ window.MAP_DATA = {
    "color": "#c2570c"
   },
   {
+   "id": "Le103",
+   "edge": "e103",
+   "x": 4902.0,
+   "y": 3481.0,
+   "h": 21,
+   "kind": "L_net",
+   "label": "events of the Grocery app",
+   "w": 197,
+   "color": "#c2570c"
+  },
+  {
    "id": "Le034",
    "edge": "e034",
    "x": 3176.0,
@@ -6030,12 +6106,12 @@ window.MAP_DATA = {
   {
    "id": "Le096",
    "edge": "e096",
-   "x": 2662.0,
+   "x": 2687.0,
    "y": 3954.0,
    "h": 21,
    "kind": "L_mon",
-   "label": "starts the AI report",
-   "w": 147,
+   "label": "starts the AI report and the knowledge site",
+   "w": 306,
    "color": "#c03535"
   },
   {
@@ -6457,5 +6533,5 @@ window.MAP_DATA = {
    "e098"
   ]
  },
- "date": "2026-12-21"
+ "date": "2026-12-22"
 };

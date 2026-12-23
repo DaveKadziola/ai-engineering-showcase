@@ -1,0 +1,22 @@
+name: Knowledge site
+purpose: Builds a searchable reader of all project notes and publishes it inside the network.
+starts:
+- push to integration
+- pull request
+- on request
+one at a time with: itself
+jobs:
+  build:
+    runner: plan-only
+    environment: dev-plan
+    steps:
+    - fetch the repositories with read-only tokens
+    - build the pages and the search index
+  deploy:
+    after: build
+    runner: dev or production
+    environment: dev or production
+    steps:
+    - unpack next to the old release
+    - switch one link
+    - check the served version
