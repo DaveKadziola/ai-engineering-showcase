@@ -9,7 +9,7 @@ I bring to enterprise work: environments, releases, access control, backups and 
 release or a backup light up, click a box to see its arrows, and press **?** to read what it does
 and why it is built that way.
 
-[![Interactive map of the home platform](assets/map-overview.png)](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)
+[![How the home platform is put together: segmented networks, one way in, one way out](assets/architecture.png)](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)
 
 The private repository describes a real network, so this folder is a sanitized copy. No addresses,
 network numbers, host names, ports, infrastructure versions, hardware models or secret names.
@@ -55,11 +55,7 @@ network numbers, host names, ports, infrastructure versions, hardware models or 
   notes, is published outside it.
 - **A tag means "tested on production"**, not "merged".
 
-![The release flow on the interactive map](assets/map-release.png)
-
-One box up close: the risk gate, its arrows and the plan verdict before it.
-
-![The risk gate on the interactive map](assets/map-box.png)
+![How a production infrastructure change is judged: plan verdict, gate, same digest, one queue](assets/risk-gate.png)
 
 ## DEV is a real rehearsal
 
@@ -80,7 +76,7 @@ freely; production changes only through the release flow described in
 - **A weekly drift check** compares production with the code, so a manual change made outside the
   repository is found within days.
 
-![The backup flow on the interactive map](assets/map-backup.png)
+![Nightly backups to the NAS and offsite, a morning age check and a monthly restore proof](assets/backup.png)
 
 ## Operations
 
@@ -113,4 +109,4 @@ freely; production changes only through the release flow described in
 - 20 GitHub Actions workflows, including separate infrastructure plan and apply for DEV and
   production, drift detection and the monthly restore proof.
 
-Diagram source: [`src/pipeline.html`](src/pipeline.html). Pictures for posts: [`media/`](media/captions.md).
+Diagram sources: [`src/`](src/) (`pipeline.html`, `architecture.html`, `risk-gate.html`, `backup.html`). Pictures for posts: [`media/`](media/captions.md).

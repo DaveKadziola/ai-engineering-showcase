@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../diagrams/style.css">
+<style>.q{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.q .mini{margin:0}.note{font-size:13px;color:var(--mute);margin-top:12px}</style></head><body>
+<div class="card">
+ <div class="bar"><span class="dot"></span><b>prod-infra</b> · plan → verdict → gate → apply · one run at a time</div>
+ <div class="body">
+  <h2>Up close: how a production change is judged</h2>
+  <div class="sub">The pipeline above in one step. A script reads the plan, not the pull request, and what is applied must be what was judged.</div>
+  <div class="sec">
+   <div class="lab">Plan verdict<i></i></div>
+   <div class="row">
+    <div class="step"><div class="n">input</div><div class="t">Infrastructure plan</div><div class="d">made again on production, read-only credential</div></div><div class="arrow">→</div>
+    <div class="step gate" style="flex:1.6"><div class="n">classifier script</div><div class="t">Risky if any change is</div>
+     <div class="q"><span class="mini gate">a delete</span><span class="mini gate">a replacement</span><span class="mini gate">any change to a VM</span><span class="mini gate">a resource type the script does not know</span></div></div><div class="arrow">→</div>
+    <div class="fork">
+     <div class="step ok" style="flex:none"><div class="n">safe</div><div class="t">Goes straight on</div></div>
+     <div class="step human" style="flex:none"><div class="n">risky</div><div class="t">Stops at the gate until the owner allows this plan</div></div>
+    </div>
+   </div>
+   <div class="down">↓</div>
+   <div class="lane"><div class="who"><b>Apply</b>the same plan</div>
+    <div class="row">
+     <div class="step gate"><div class="n">check</div><div class="t">Same digest</div><div class="d">the applied plan must match the judged one byte for byte</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="t"><span class="chk">✓</span>Apply</div></div><div class="arrow">→</div>
+     <div class="step ok"><div class="t"><span class="chk">✓</span>Apps deploy and tests</div><div class="d">then the tag</div></div></div></div>
+   <div class="lane"><div class="who"><b>One queue</b>never overlap</div>
+    <div class="q" style="margin-top:0;align-items:center"><span class="mini">app deployments</span><span class="mini">infrastructure applies</span><span class="mini human">approved step lists</span><span class="mini">monthly restore proof</span></div></div>
+   <div class="fail"><span class="x">✕</span> rollback to an older tag is checked first: it stops when infrastructure or an app's data format changed since that tag; databases are never rolled back</div>
+  </div>
+  <div class="legend"><span style="--c:var(--run)">check or gate</span><span style="--c:#f0883e">person decides</span><span style="--c:var(--ok)">done automatically</span></div>
+ </div></div></body></html>

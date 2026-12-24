@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../diagrams/style.css">
+<style>.cols{display:grid;grid-template-columns:1fr 34px 1.05fr 34px 1fr;align-items:stretch}.cols .arrow{width:auto}.col .step{flex:none}.nas{border:1px dashed #3fb95088;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:#0f1712}.nas .h{font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}</style></head><body>
+<div class="card">
+ <div class="bar"><span class="dot"></span><b>backup</b> · every night · checked every morning · restored every month</div>
+ <div class="body">
+  <h2>No deployment may lose data for good</h2>
+  <div class="sub">Copies go to the NAS, then outside the house. A backup counts only after it has been restored.</div>
+  <div class="sec">
+   <div class="lab">Every night<i></i></div>
+   <div class="cols">
+    <div class="col">
+     <div class="step"><div class="t">Smart-home hub</div><div class="d">full backup</div></div>
+     <div class="step"><div class="t">Firewall router</div><div class="d">configuration</div></div>
+     <div class="step"><div class="t">Apps VM</div><div class="d">databases and app volumes</div></div>
+     <div class="step"><div class="t">Grocery app VM</div><div class="d">database and files</div></div>
+     <div class="step"><div class="t">Hypervisors</div><div class="d">whole production VMs</div></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="nas"><div class="h">NAS, at home</div>
+     <div class="step ok"><div class="t"><span class="chk">✓</span>Backup disk</div><div class="d">at least the two newest copies of everything</div></div>
+     <div class="step"><div class="t">Media disk</div><div class="d">photos, music and films</div></div>
+     <div class="step gate"><div class="n">stays home</div><div class="t">Router and whole-VM copies</div><div class="d">never leave the house</div></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+     <div class="step ok"><div class="n">offsite</div><div class="t">Encrypted copy</div><div class="d">databases, volumes, smart-home backup; kept seven days</div></div>
+     <div class="step"><div class="n">offsite</div><div class="t">Media mirror</div><div class="d">a plain copy of the media</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="sec" style="margin-top:0"><div class="lab">Every morning<i></i></div>
+    <div class="row"><div class="step gate"><div class="t">How old is each copy?</div><div class="d">one check per backup stream</div></div><div class="arrow">→</div><div class="step human"><div class="n">too old</div><div class="t">Push alert on the phone</div></div></div></div>
+   <div class="sec" style="margin-top:0"><div class="lab">Every month<i></i></div>
+    <div class="row"><div class="step"><div class="t">Restore proof in CI</div><div class="d">newest dump of every database into a throwaway one</div></div><div class="arrow">→</div><div class="step ok"><div class="t"><span class="chk">✓</span>Compared table by table</div><div class="d">then dropped</div></div></div></div>
+  </div>
+  <div class="legend"><span style="--c:var(--ok)">proven or kept</span><span style="--c:var(--run)">check or limit</span><span style="--c:#f0883e">reaches a person</span></div>
+ </div></div></body></html>

@@ -1,10 +1,10 @@
-"""Render assets/ and media/ from the interactive map and src/media.html.
+"""Render media/ (LinkedIn cards with the light map) from the interactive map and src/media.html.
 
-  python homelab/src/render.py          # assets/: dark map screenshots
-  python homelab/src/render.py media    # also media/ (LinkedIn cards, light map)
+  python homelab/src/render.py media
   (needs playwright with Chromium and pillow)
 
-pipeline.png is rendered from pipeline.html by diagrams/render.js (root README, "Diagram sources").
+The README pictures in assets/ are diagrams, not map screenshots: pipeline.png, architecture.png,
+risk-gate.png and backup.png come from the HTML files here, rendered by node diagrams/render.js.
 """
 import pathlib
 import sys
@@ -33,15 +33,6 @@ def open_map(browser, flow=None, map_only=False, theme="dark", **context):
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    desktop = {"viewport": {"width": 1280, "height": 800}, "device_scale_factor": 2}
-    open_map(browser, **desktop).screenshot(path=ROOT / "assets/map-overview.png")
-    for flow in FLOWS:
-        open_map(browser, flow, **desktop).screenshot(path=ROOT / f"assets/map-{flow}.png")
-    page = open_map(browser, **desktop)
-    page.evaluate("() => { window.__go('risk-gate'); }")
-    page.wait_for_timeout(700)
-    page.screenshot(path=ROOT / "assets/map-box.png")
-
     if MEDIA:
         made = []
         for name, flow, w, h in (("overview", None, 700, 460), ("release", "release", 936, 330), ("backup", "backup", 936, 400)):
