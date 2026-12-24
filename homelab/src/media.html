@@ -24,14 +24,33 @@ h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
 .tree div{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:baseline}
 .tree code{font:600 30px ui-monospace,"DejaVu Sans Mono",Menlo,monospace;color:#2563b0}
 .tree span{font-size:26px;color:#4a5566}
+.dg{background:#0d1117;border:1px solid #30363d;border-radius:16px;padding:22px;color:#e6edf3;box-shadow:0 10px 30px #1b243033}
+.dg .b{background:#161b22;border:1.5px solid #30363d;border-radius:11px;padding:10px 12px;font-weight:650;font-size:21px;line-height:1.2}
+.dg .b small{display:block;font-weight:400;font-size:16.5px;color:#9aa4ae;margin-top:4px;line-height:1.3}
+.dg .ok{border-color:#3fb950}.dg .run{border-color:#d29922}.dg .hum{border-color:#f0883e;background:#21160f}.dg .ai{border-color:#39c5bb}.dg .acc{border-color:#58a6ff;background:#0d1520}
+.dg .ar{color:#58a6ff;font-size:20px;text-align:center;font-weight:600}
+.dg .lab{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#9aa4ae;margin:0 0 10px}
+.dg .r{display:flex;gap:10px;align-items:stretch}.dg .r>.b{flex:1}
+.dg .x{color:#f85149;font-weight:700}
+.tall .dg{padding:28px}.tall .dg .b{font-size:26px;padding:15px 14px}.tall .dg .b small{font-size:19.5px}.tall .dg .ar{font-size:24px}.tall .dg .lab{font-size:16px}
+
 </style></head><body>
 
 <section class="card wide" id="map-1200x627" style="flex-direction:row;gap:36px;align-items:center;padding:36px 40px 36px 48px">
 <div style="flex:1"><div class="kick">Home platform as code</div>
-<h1>My whole home platform on one clickable map</h1>
+<h1>My home platform, built like production</h1>
 <div class="sub">Two hypervisors, 20 CI/CD workflows, DEV and production.</div>
-<div class="sub">Generic names, real architecture.</div></div>
-<img class="map" src="tmp-overview.png" style="width:700px;height:460px">
+<div class="sub">Every box on an interactive map, linked from the showcase.</div></div>
+<div class="dg" style="width:640px">
+ <div class="r"><div class="b" style="flex:1">Internet<small>only the VPN gets in</small></div><div class="b run" style="flex:1.2">Outbound tunnel<small>for the AI assistant only</small></div></div>
+ <div class="ar" style="margin:6px 0">↓ &nbsp; firewall rule between every two segments &nbsp; ↑</div>
+ <div class="b acc" style="text-align:center">Router · firewall · DNS · VPN · intrusion detection</div>
+ <div class="ar" style="margin:6px 0">↓</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+  <div class="b">Home + VPN</div><div class="b">IoT<small>internet only</small></div><div class="b ai">DEV<small><span class="x">✕</span> no route to prod</small></div>
+  <div class="b ok">Servers</div><div class="b ok">Apps<small>login with 2FA</small></div><div class="b run">Public app<small>alone</small></div>
+ </div>
+</div>
 </section>
 
 <section class="card wide" id="pipeline-1200x627">
@@ -51,7 +70,13 @@ h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
 <section class="card tall" id="release-1080x1350" style="padding:52px 72px 40px">
 <div class="kick">Release flow</div>
 <h1 style="font-size:56px">From a branch to production in seven steps</h1>
-<img class="map" src="tmp-release.png" style="width:936px;height:330px;margin-top:22px">
+<div class="dg" style="margin-top:24px">
+ <div class="lab">DEV · integration branch</div>
+ <div class="r"><div class="b">Branch</div><div class="ar" style="align-self:center">→</div><div class="b run">PR checks</div><div class="ar" style="align-self:center">→</div><div class="b ok">Apply + deploy</div><div class="ar" style="align-self:center">→</div><div class="b ok">Tests</div></div>
+ <div class="ar" style="margin:8px 0">↓ DEV green → release PR → owner consents</div>
+ <div class="lab">Production · main</div>
+ <div class="r"><div class="b run">Risk gate</div><div class="ar" style="align-self:center">→</div><div class="b ok">Apply</div><div class="ar" style="align-self:center">→</div><div class="b ok">Deploy + tests</div><div class="ar" style="align-self:center">→</div><div class="b ok">Tag</div></div>
+</div>
 <div class="steps" style="gap:8px;margin-top:20px;--p:8px">
 <div class="step"><i>1</i><div><b>Pull request</b><span>Validation and a read-only plan. Only green merges.</span></div></div>
 <div class="step"><i>2</i><div><b>DEV deploy and tests</b><span>Same playbooks as production.</span></div></div>
@@ -66,7 +91,13 @@ h1{font-size:46px;line-height:1.14;letter-spacing:-.02em;font-weight:700}
 <section class="card tall" id="backup-1080x1350">
 <div class="kick">Backup flow</div>
 <h1>A backup counts only after it was restored</h1>
-<img class="map" src="tmp-backup.png" style="width:936px;height:400px;object-fit:cover;margin-top:34px">
+<div class="dg" style="margin-top:30px;display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center">
+ <div style="display:grid;gap:8px"><div class="b">Smart home</div><div class="b">Router</div><div class="b">Apps VM</div><div class="b">Public app</div><div class="b">Whole VMs</div></div>
+ <div class="ar">→</div>
+ <div class="b ok" style="padding:18px 14px">NAS at home<small>two newest copies of everything; router and VM copies stay home</small></div>
+ <div class="ar">→</div>
+ <div style="display:grid;gap:10px"><div class="b ok">Offsite, encrypted<small>kept seven days</small></div><div class="b">Media mirror</div><div class="b run">Morning: too old? → phone</div></div>
+</div>
 <div class="steps">
 <div class="step bak"><i>1</i><div><b>Every night</b><span>All databases, volumes, router and smart-home configuration, machine dumps.</span></div></div>
 <div class="step bak"><i>2</i><div><b>Second host, then offsite</b><span>A storage-only network at home, an encrypted copy in the cloud.</span></div></div>

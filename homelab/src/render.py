@@ -1,54 +1,26 @@
-"""Render media/ (LinkedIn cards with the light map) from the interactive map and src/media.html.
+"""Render media/ (pictures for LinkedIn posts) from src/media.html.
 
-  python homelab/src/render.py media
-  (needs playwright with Chromium and pillow)
+  python homelab/src/render.py
+  (needs playwright with Chromium)
 
-The README pictures in assets/ are diagrams, not map screenshots: pipeline.png and backup.png
-come from the HTML files here (node diagrams/render.js); the other six are drawn in the private
-repository from generic texts.
+The README pictures in assets/ are diagrams: pipeline.png and backup.png come from the HTML files
+here (node diagrams/render.js); the other six are drawn in the private repository from generic texts.
 """
 import pathlib
-import sys
 
 from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-MAP = (ROOT / "map/index.html").as_uri() + "?theme="
-MEDIA = "media" in sys.argv[1:]
-FLOWS = {"release": "Release to production", "backup": "Backup"}
-MAP_ONLY = ".top,aside,.ctrl,.mini,#runb{display:none!important} main{grid-template-columns:1fr!important}"
-
-
-def open_map(browser, flow=None, map_only=False, theme="dark", **context):
-    page = browser.new_context(**context).new_page()
-    page.goto(MAP + theme)
-    if map_only:
-        page.add_style_tag(content=MAP_ONLY)
-        page.evaluate("() => { __cy.resize(); __cy.fit(undefined, 14); }")
-    if flow:
-        page.evaluate("name => { window.__flow(name); }", FLOWS[flow])
-    page.wait_for_timeout(700)  # the zoom animation takes 320 ms
-    return page
-
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    if MEDIA:
-        made = []
-        for name, flow, w, h in (("overview", None, 700, 460), ("release", "release", 936, 330), ("backup", "backup", 936, 400)):
-            page = open_map(browser, flow, map_only=True, theme="light", viewport={"width": w, "height": h}, device_scale_factor=2)
-            made.append(HERE / f"tmp-{name}.png")
-            page.screenshot(path=made[-1])
-        page = browser.new_page(viewport={"width": 1200, "height": 1400})
-        page.goto((HERE / "media.html").as_uri())
-        for card in page.query_selector_all(".card"):
-            name = card.get_attribute("id")
-            card.screenshot(path=ROOT / f"media/{name}.png")
-            size = card.bounding_box()
-            fits = card.evaluate("e => e.scrollHeight <= e.clientHeight && e.scrollWidth <= e.clientWidth")
-            print(name, int(size["width"]), "x", int(size["height"]), "ok" if fits else "OVERFLOW")
+    page = browser.new_page(viewport={"width": 1200, "height": 1400}, device_scale_factor=1)
+    page.goto((HERE / "media.html").as_uri())
+    for card in page.query_selector_all(".card"):
+        name = card.get_attribute("id")
+        card.screenshot(path=ROOT / f"media/{name}.png")
+        size = card.bounding_box()
+        fits = card.evaluate("e => e.scrollHeight <= e.clientHeight && e.scrollWidth <= e.clientWidth")
+        print(name, int(size["width"]), "x", int(size["height"]), "ok" if fits else "OVERFLOW")
     browser.close()
-    if MEDIA:
-        for path in made:
-            path.unlink()
