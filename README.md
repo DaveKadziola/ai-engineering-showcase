@@ -1,4 +1,4 @@
-# Mainframe modernization and AI automation, built to be checked
+# Mainframe Modernization & AI Automation: Engineering Showcase
 
 I am a **mainframe modernization and AI automation engineer**. For 5+ years I have worked on large
 mainframe systems in the automotive industry; since 2025 I migrate them to Java and the cloud (COBOL to
