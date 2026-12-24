@@ -3,8 +3,9 @@
   python homelab/src/render.py media
   (needs playwright with Chromium and pillow)
 
-The README pictures in assets/ are diagrams, not map screenshots: pipeline.png, architecture.png,
-risk-gate.png and backup.png come from the HTML files here, rendered by node diagrams/render.js.
+The README pictures in assets/ are diagrams, not map screenshots: pipeline.png and backup.png
+come from the HTML files here (node diagrams/render.js); the other six are drawn in the private
+repository from generic texts.
 """
 import pathlib
 import sys

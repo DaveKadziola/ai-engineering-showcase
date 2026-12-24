@@ -9,7 +9,7 @@ I bring to enterprise work: environments, releases, access control, backups and 
 release or a backup light up, click a box to see its arrows, and press **?** to read what it does
 and why it is built that way.
 
-[![How the home platform is put together: segmented networks, one way in, one way out](assets/architecture.png)](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)
+[![Networks: one way in through the VPN, one outbound tunnel, a firewall rule between every two segments](assets/network.png)](https://davekadziola.github.io/ai-engineering-showcase/homelab/map/)
 
 The private repository describes a real network, so this folder is a sanitized copy. No addresses,
 network numbers, host names, ports, infrastructure versions, hardware models or secret names.
@@ -39,6 +39,10 @@ network numbers, host names, ports, infrastructure versions, hardware models or 
 - **No app is open to the internet.** People use everything from home or over the VPN. One outbound
   tunnel exists for the AI assistant connector of the Grocery app, limited to its MCP and OAuth paths.
 
+![What runs where: two hypervisors and a small box for the smart home](assets/machines.png)
+
+![One login: a proxy and one login service with a password and a passkey in front of the apps](assets/login.png)
+
 ## The pipeline
 
 [![From a feature branch to a tested production release](assets/pipeline.png)](repo/workflows/README.md)
@@ -54,8 +58,6 @@ network numbers, host names, ports, infrastructure versions, hardware models or 
   lists and the restore proof share one queue. Only the knowledge site, a read-only copy of the
   notes, is published outside it.
 - **A tag means "tested on production"**, not "merged".
-
-![How a production infrastructure change is judged: plan verdict, gate, same digest, one queue](assets/risk-gate.png)
 
 ## DEV is a real rehearsal
 
@@ -78,6 +80,10 @@ freely; production changes only through the release flow described in
 
 ![Nightly backups to the NAS and offsite, a morning age check and a monthly restore proof](assets/backup.png)
 
+After a total loss the platform is rebuilt in a fixed order, from what survives outside the house:
+
+![From bare hardware to a working platform in nine steps](assets/rebuild.png)
+
 ## Operations
 
 - Uptime checks for every service and backup stream, host metrics and push alerts to the phone.
@@ -88,6 +94,10 @@ freely; production changes only through the release flow described in
   standing write access to the hypervisors.
 - **An hourly mirror** of every repository on home hardware, so the code survives the loss of the
   hosting account.
+
+![Who watches what: every alert goes to the phone, mail is the way out](assets/alerts.png)
+
+![A write on production outside a release: one step list, one consent, an undo for each write](assets/write.png)
 
 ## How this copy is made
 
@@ -109,4 +119,4 @@ freely; production changes only through the release flow described in
 - 20 GitHub Actions workflows, including separate infrastructure plan and apply for DEV and
   production, drift detection and the monthly restore proof.
 
-Diagram sources: [`src/`](src/) (`pipeline.html`, `architecture.html`, `risk-gate.html`, `backup.html`). Pictures for posts: [`media/`](media/captions.md).
+Diagram sources: `pipeline.png` and `backup.png` from [`src/`](src/); the other diagrams are drawn in the private repository from generic texts checked by the same export rules. Pictures for posts: [`media/`](media/captions.md).
