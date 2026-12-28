@@ -1,9 +1,9 @@
-# Mainframe Modernization & AI Automation: Engineering Showcase
+# Mainframe Modernization, DevOps & AI Agents: Engineering Showcase
 
-I am a **mainframe modernization and AI automation engineer**. For 5+ years I have worked on large
-mainframe systems in the automotive industry; since 2025 I migrate them to Java and the cloud (COBOL to
-Java, DB2 and IDMS to PostgreSQL, JCL to shell), and I build the automation and AI-agent workflows
-that make that work faster and checkable. Outside work I build and run my own products and home
+I am a **mainframe modernization and DevOps engineer who puts AI agents to work in daily engineering**.
+For 5+ years I have worked on large mainframe systems in the automotive industry; since 2025 I migrate
+them to Java and the cloud (COBOL to Java, DB2 and IDMS to PostgreSQL, JCL to shell), and I build the
+automation and AI-agent workflows that make that work faster and checkable. Outside work I build and run my own products and home
 platform with AI agents, using the same discipline a large company would: tests, DEV and production
 environments, release gates, backups that are proved by restoring them, and a cost limit on every
 AI call.
@@ -23,6 +23,7 @@ Each project has its own folder with a README, diagrams and screenshots.
 | Folder | What it shows |
 | --- | --- |
 | [`modernization/`](modernization/README.md) | Mainframe modernization: end-to-end migration automation (COBOL to Java, DB2/IDMS to PostgreSQL), resumable runs and AI agents in a migration team, without client details |
+| [`ai-at-work/`](ai-at-work/README.md) | AI agents in a migration team at work: orchestration in GitHub Copilot, MCP to Jira, Confluence, Bitbucket and Jenkins, an AI check in the pipeline, evals, team enablement |
 | [`ai-workflow/`](ai-workflow/README.md) | How I work with AI agents: a shared knowledge base with rules, roles and skills, a coordinator with parallel threads, independent reviewer agents, DEV vs production, release gates, AI cost control |
 | [`homelab/`](homelab/README.md) | Home platform architecture with an interactive map, the repository structure and all workflows in outline: infrastructure as code, release gates, backups with a monthly restore proof |
 | [`grocery/`](grocery/README.md) | Case study: a voice assistant and an MCP server in a real app, about half a cent per assistant turn, measured on every release |
@@ -46,6 +47,8 @@ The same pattern shows up at work and in my own projects:
 - Mainframe migration: preparing each migration iteration went from **1-3 days of manual,
   error-prone work to about 5 minutes**; conversion, data migration, tests and reports then run
   unattended.
+- AI agents at work: ticket analysis went from **days to hours**, and nearly the whole team uses the
+  setup daily.
 - Home platform: **150+ releases** since October 2026, all but the first three tagged by CI only
   after the post-deploy tests passed on production (the first version of the platform dates from July 2025); 20 GitHub
   Actions workflows on self-hosted runners.
