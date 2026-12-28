@@ -11,7 +11,7 @@ target architecture together with the solution architect, and since mid-2026 lea
 the team. Hands-on with Astadia conversion tools; AWS Blu Age Modernize Black Belt (Level 3) certified.
 
 This page describes that work in general terms. It names no client or system and shows no internal
-code or data; the one figure below is approved for publication.
+code or data; the figure below is approved for publication.
 
 ![Migration automation and AI-assisted change validation](modernization.png)
 
@@ -33,10 +33,12 @@ code or data; the one figure below is approved for publication.
 
 ## AI agents in a migration team
 
+The full description, with a diagram, is in [AI agents at work](../ai-at-work/README.md). In short:
+
 - **A multi-agent setup on approved tools**: separate roles that plan, execute and check work,
   reusable skills, shared project knowledge and MCP integrations with the team's code, issue
   tracking, documentation and CI/CD tools, so agents start from the same facts as engineers.
-- **Used daily by the whole team**, from migration runs and testing to bug fixing and ticket
+- **Used daily by nearly the whole team**, from migration runs and testing to bug fixing and ticket
   analysis; I trained colleagues and remain the go-to person.
 - **AI-assisted change validation**: the analysis checks whether a fix actually addresses the
   reported issue, and answers "inconclusive" instead of guessing when the evidence is missing. A

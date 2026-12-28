@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../diagrams/style.css"></head><body>
+<div class="card">
+ <div class="bar"><span class="dot"></span><b>ai-at-work</b> · from a ticket to a checked fix · mainframe migration team</div>
+ <div class="body">
+  <h2>AI agents in a mainframe migration team</h2>
+  <div class="sub">Agents collect facts, prepare the change and review it. An engineer approves the plan and the result.</div>
+
+  <div class="sec">
+   <div class="lab">In the IDE: several agents <i></i> GitHub Copilot</div>
+   <div class="stat"><span class="cap">Analysing a ticket</span><span class="old">days</span><span class="new">hours</span><span class="cap">several tickets in parallel</span></div>
+   <div class="row">
+    <div class="step"><div class="n">input</div><div class="t">Ticket</div><div class="d">what is wrong, and what would prove it is fixed</div></div><div class="arrow">→</div>
+    <div class="step ai"><div class="n">coordinator</div><div class="t">Splits the task</div><div class="d">picks the specialist, passes findings on</div></div><div class="arrow">→</div>
+    <div class="step ai"><div class="n">specialist</div><div class="t">Analyses</div><div class="d">COBOL against Java, code, logs, data</div></div><div class="arrow">→</div>
+    <div class="step human"><div class="n">person</div><div class="t">Approves the plan</div><div class="d">assumptions are visible before any change</div></div>
+   </div>
+   <div style="display:flex;justify-content:flex-end;padding-right:120px;color:var(--acc);font-size:18px;line-height:1.7">↓</div>
+   <div class="row" style="flex-direction:row-reverse">
+    <div class="step ai"><div class="n">specialist</div><div class="t">Makes the change</div><div class="d">fix and tests, following a team skill</div></div><div class="arrow">←</div>
+    <div class="step ai"><div class="n">reviewer</div><div class="t">Independent review</div><div class="d">a separate agent, not the author</div></div><div class="arrow">←</div>
+    <div class="step human"><div class="n">person</div><div class="t">Accepts the result</div><div class="d">the change together with its test results</div></div><div class="arrow">←</div>
+    <div class="step ok"><div class="n">knowledge</div><div class="t">Team learns</div><div class="d">gaps found on the way go to the docs after a check</div></div>
+   </div>
+  </div>
+
+  <div class="grid2" style="margin-top:0">
+   <div class="sec">
+    <div class="lab">What agents know <i></i> Git</div>
+    <div class="t" style="font-weight:600">Shared team knowledge, versioned and reviewed</div>
+    <div style="margin-top:6px"><span class="pill">facts</span><span class="pill">instructions</span><span class="pill">reusable skills</span><span class="pill">agent roles</span></div>
+    <div class="step" style="border:0;background:none;padding:8px 0 0"><div class="d">An agent loads only what the task needs.</div></div>
+   </div>
+   <div class="sec">
+    <div class="lab">What agents can reach <i></i> MCP</div>
+    <div class="t" style="font-weight:600">The team's own tools, no copying into a chat</div>
+    <div style="margin-top:6px"><span class="pill">Jira</span><span class="pill">Confluence</span><span class="pill">Bitbucket</span><span class="pill">Jenkins</span></div>
+    <div class="step" style="border:0;background:none;padding:8px 0 0"><div class="d">Tickets, documentation, code and builds.</div></div>
+   </div>
+  </div>
+
+  <div class="sec">
+   <div class="lab">In the pipeline: one agent, one question <i></i> Jenkins</div>
+   <div class="row">
+    <div class="step ok"><div class="n">tests</div><div class="t"><span class="chk">✓</span>Tests finished</div><div class="d">results, change, original report</div></div><div class="arrow">→</div>
+    <div class="step ai"><div class="n">agent</div><div class="t">Is the reported issue fixed?</div><div class="d">a green test elsewhere does not count</div></div><div class="arrow">→</div>
+    <div class="step gate"><div class="n">evidence check</div><div class="t">Confirmed, not fixed or inconclusive</div><div class="d">missing evidence is never a yes</div></div><div class="arrow">→</div>
+    <div class="step human"><div class="n">person</div><div class="t">Engineer decides</div><div class="d">the report advises, it does not change the build result</div></div>
+   </div>
+   <div class="fail"><span class="tag gate" style="margin-left:0">evals</span> A new model, prompt or tool first reruns known cases, including ones the agent must not confirm.</div>
+  </div>
+ <div class="legend"><span style="--c:var(--ok)">automated, shared</span><span style="--c:var(--ai)">AI agent</span><span style="--c:var(--run)">gate</span><span style="--c:#f0883e">person decides</span></div>
+ </div>
+</div></body></html>

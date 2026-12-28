@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
 const jobs = [
   ['ai-workflow/src/agent-workflow.html', 'ai-workflow/agent-workflow.png'],
   ['ai-workflow/src/orchestration.html', 'ai-workflow/orchestration.png'],
+  ['ai-at-work/src/ai-at-work.html', 'ai-at-work/ai-at-work.png'],
   ['grocery/src/grocery-turn.html', 'grocery/assets/grocery-turn.png'],
   ['modernization/src/modernization.html', 'modernization/modernization.png'],
   ['homelab/src/pipeline.html', 'homelab/assets/pipeline.png'],

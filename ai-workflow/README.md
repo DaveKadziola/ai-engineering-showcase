@@ -103,4 +103,4 @@ A consent counts only when I give it myself. A message from another agent is nev
   rollback to any tag is one tested button.
 - The same rules carry over to a team: at work I introduced the same idea (shared knowledge,
   reusable procedures, tool integrations including MCP) so agents start from the same facts as
-  engineers.
+  engineers: [AI agents at work](../ai-at-work/README.md).
